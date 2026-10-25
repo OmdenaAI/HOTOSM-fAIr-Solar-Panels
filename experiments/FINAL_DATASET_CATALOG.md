@@ -14,8 +14,6 @@ The thresholds (10 m² "small", 0.35 size distance, 15-point share tolerance) ar
 
 ## 2. Summary decision table
 
-I was not told which five datasets were already accepted. Status below is my recommendation from the evidence, and "unchanged" means I did not re-open it in this ticket.
-
 | Dataset | Status | One-line reason |
 |---|---|---|
 | OAM Freetown (HOT) | **Reference, conditional on imagery licence** | Georeferenced, 0.0746 m, EPSG:3857; OSM labels are ODbL |
@@ -39,7 +37,7 @@ I was not told which five datasets were already accepted. Status below is my rec
 | Dataset | Label unit | GSD (m) | GSD source | Median object (m²) | Under 10 m² | In OAM GSD band | Look distance to OAM (W1) | Verdict |
 |---|---|---|---|---|---|---|---|---|
 | OAM Freetown | box from polygon | 0.0738 | published | 12.7 | 41% | yes | 0 | reference |
-| KakumaAerial | mask component | 0.0497 (one chip); this ticket: 0.048-0.060 across 8 chips | measured | 0.89 | 97% | yes | 1.13 | different |
+| KakumaAerial | mask component | 0.0497 (one chip); 0.048-0.060 across 8 chips | measured | 0.89 | 97% | yes | 1.13 | different |
 | Jiang PV01 | mask component | 0.10 | published | 20.1 | 29% | yes | 0.20 | similar |
 | Queens NYC | panel polygon | 0.152 | measured | 23.8 | 15% | yes | 0.29 | partial, review |
 | BDAPPV IGN | mask component | 0.20 | published | 34.4 | 4% | yes | 0.41 | different |
@@ -57,7 +55,7 @@ Reading the table:
 4. **PV03 is out** on object size (ground farms) and GSD.
 5. **Label granularity differs across every dataset** (array, panel, mask component, box). A common rule is needed before any combining.
 
-## 4. Raster facts read in this ticket
+## 4. Raster facts
 
 All values come from the raster itself, read by the scripts listed.
 
@@ -67,9 +65,9 @@ All values come from the raster itself, read by the scripts listed.
 | Freetown project 50661 | EPSG:3857 | 0.07465 (ground size about 1% smaller at 8.5 N) | 3, uint8; 257,792 x 152,832 px | yes | `freetown_check.py` |
 | SolarDK sample (6 PNGs) | none | identity | 3, 320x320 | **no** | `solardk_check.py` |
 | KIT RADAR labels (3 Hesse tiles) | EPSG:25832 | 0.2 | 1; int8 on two tiles, uint8 on one; background = nodata 0 | yes | `kit_check.py` |
-| Jiang BMP | none verified | none | n/a | **no** | not rerun; per ticket cannot test georeferenced output |
+| Jiang BMP | none verified | none | n/a | **no** | not rerun; cannot test georeferenced output |
 
-The ticket's Kakuma "5-10 cm" claim had no source. Measured values give 4.8-6.0 cm, so 10 cm does not appear in these chips. The earlier landing-page figure stays unsourced.
+Kakuma "5-10 cm" claim had no source. Measured values give 4.8-6.0 cm, so 10 cm does not appear in these chips. The earlier landing-page figure stays unsourced.
 
 ## 5. Licence evidence, labels and imagery separately
 
