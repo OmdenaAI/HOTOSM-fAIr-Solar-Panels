@@ -1,8 +1,8 @@
 # Acceptance note: KakumaAerial v1.0.0
 
-**Verdict: CONDITIONAL** (technical checks pass; imagery licence not cleared). The catalog row says "Accepted"; under the ticket's verdict rule (licence OK, alignment OK, round-trip passes) the licence item keeps it at conditional until blocker 1 is closed.
+**Verdict: CONDITIONAL** (technical checks pass; imagery licence not cleared). The catalog row says "Accepted"; under the verdict rule (licence OK, alignment OK, round-trip passes or reason recorded) the licence item keeps it at conditional until blocker 1 is closed.
 
-Ticket: <TICKET-KEY>. Evidence: `source.yml`, `sample_metadata.json`, `roundtrip.json`, `overlay.png`. Rebuild: `python experiments/_common/run_dataset.py kakuma_aerial` from the repo root.
+Evidence: `source.yml`, `sample_metadata.json`, `roundtrip.json`, `overlay.png`. Rebuild: `python experiments/_common/run_dataset.py kakuma_aerial` from the repo root.
 
 ## What was checked
 
@@ -17,7 +17,7 @@ Ticket: <TICKET-KEY>. Evidence: `source.yml`, `sample_metadata.json`, `roundtrip
 
 ## Blockers
 
-1. **Imagery licence.** Zenodo record is CC-BY-4.0, but the imagery is OpenAerialMap scenes with per-scene licences that the record does not state. Labels are partly OSM-derived (ODbL, share-alike). Owner: decision in the HOT questions ticket (Freetown/OSM label rights).
+1. **Imagery licence.** Zenodo record is CC-BY-4.0, but the imagery is OpenAerialMap scenes with per-scene licences that the record does not state. Labels are partly OSM-derived (ODbL, share-alike). Depends on HOT's answer on OSM-derived label rights (decision log, Q5).
 2. **Label granularity.** Panel-level masks vs Freetown's boxes around panel groups. Needs a merge rule before combining (see catalog section 3).
 3. `overlay.png` contains crops of OAM imagery. Committed because the crops are small (0.6 MB) and the source is a published CC-BY record; remove it if blocker 1 resolves to "not redistributable".
 

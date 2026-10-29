@@ -1,8 +1,8 @@
 # Acceptance note: BDAPPV, IGN subset
 
-**Verdict: CONDITIONAL.** Labels land on the right roofs but boundaries are coarse; no georeferencing; only the IGN subset may be used.
+**Verdict: CONDITIONAL.** The blockers are label-boundary precision (edge check inconclusive on 2 of 3 overlays), the checksum gap, and the IGN-only restriction. The missing affine is recorded but is not the reason.
 
-Ticket: <TICKET-KEY>. Evidence: `source.yml`, `sample_metadata.json`, `roundtrip.json`, `overlay.png`. Rebuild: `python experiments/_common/run_dataset.py bdappv_ign` from the repo root.
+Evidence: `source.yml`, `sample_metadata.json`, `roundtrip.json`, `overlay.png`. Rebuild: `python experiments/_common/run_dataset.py bdappv_ign` from the repo root.
 
 ## What was checked
 
@@ -11,7 +11,7 @@ Ticket: <TICKET-KEY>. Evidence: `source.yml`, `sample_metadata.json`, `roundtrip
 | Source | Zenodo 7358126, `bdappv.zip` (8.2 GB, MD5 `45f99b49...` published). The archive is **not kept locally**, so the 80 local sample files cannot be tied to that checksum; per-file SHA-256 is recorded instead |
 | Licence | Zenodo record: CC-BY-4.0. IGN subset: Licence Ouverte 2.0. Google subset: Google terms, **excluded** |
 | Georeferencing | None. 400x400 RGBA PNG, no CRS, identity affine |
-| Round-trip | **Not testable** (no CRS/affine). Verdict capped at conditional |
+| Round-trip | **Not testable** (no CRS/affine); reason recorded. Not the reason for the verdict |
 | Overlay | 3 real images with real masks. Outlines are on the correct roofs, but boundaries are loose. The edge check is **inconclusive** on two of three (best shift 6-7 px, about 1.2-1.4 m at 0.20 m GSD, with edge score no higher than the shifted average) |
 | Labels | Binary mask PNG with anti-aliased values (threshold > 127). 77 components across 60 profiled images; median about 21.7 m2 using the published 0.20 m GSD |
 
