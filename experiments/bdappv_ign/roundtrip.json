@@ -1,0 +1,5 @@
+{
+  "testable": false,
+  "reason": "no CRS and/or identity affine in the file: pixel to ground mapping is undefined",
+  "file": "ADXQG6A1FCIEDW.png"
+}

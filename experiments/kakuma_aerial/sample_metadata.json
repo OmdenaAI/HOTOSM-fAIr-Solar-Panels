@@ -1,0 +1,1598 @@
+{
+  "dataset": "kakuma_aerial",
+  "label_unit": "panel-level mask (class 3 = solar)",
+  "files_in_local_folder": 1760,
+  "files_profiled": 60,
+  "georeferenced_files_profiled": 60,
+  "crs_values": [
+    "EPSG:32636"
+  ],
+  "gsd_m_range_from_affine": [
+    0.0481,
+    0.06148
+  ],
+  "gsd_published_m": null,
+  "image_size_px": [
+    [
+      256,
+      256
+    ]
+  ],
+  "bands": [
+    4
+  ],
+  "dtype": [
+    "uint8"
+  ],
+  "label_components_total": 24,
+  "median_of_per_file_median_component_m2": 0.7245,
+  "overlay_files": [
+    "kakuma_17_tile_7_chip_1.tif",
+    "kakuma_15_tile_18_chip_2.tif",
+    "kakuma_17_tile_6_chip_29.tif"
+  ],
+  "overlay_bytes": 612782,
+  "alignment_check": [
+    {
+      "file": "kakuma_17_tile_7_chip_1.tif",
+      "edge_pixels": 1436,
+      "best_shift_px": [
+        0,
+        -1
+      ],
+      "score_at_0": 177.98,
+      "score_mean_shifted": 97.13
+    },
+    {
+      "file": "kakuma_15_tile_18_chip_2.tif",
+      "edge_pixels": 1404,
+      "best_shift_px": [
+        -1,
+        0
+      ],
+      "score_at_0": 245.19,
+      "score_mean_shifted": 136.09
+    },
+    {
+      "file": "kakuma_17_tile_6_chip_29.tif",
+      "edge_pixels": 295,
+      "best_shift_px": [
+        -1,
+        0
+      ],
+      "score_at_0": 124.1,
+      "score_mean_shifted": 75.55
+    }
+  ],
+  "alignment_method": "label-edge pixels shifted -8..+8 px in x and y; best_shift_px is the shift with the strongest image gradient under the edge ([0,0] = labels sit on image edges)",
+  "per_file": [
+    {
+      "file": "kakuma_15_tile_10_chip_1.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04810467577448528,
+        0.0,
+        705338.6741090366,
+        0.0,
+        -0.04810467577448528,
+        412936.15874418954
+      ],
+      "gsd_m": [
+        0.0481,
+        0.0481
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kakuma_15_tile_17_chip_13.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04810467577448528,
+        0.0,
+        705835.5954097869,
+        0.0,
+        -0.04810467577448528,
+        412222.52587907505
+      ],
+      "gsd_m": [
+        0.0481,
+        0.0481
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kakuma_15_tile_18_chip_2.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04810467577448528,
+        0.0,
+        705770.1730507336,
+        0.0,
+        -0.04810467577448528,
+        412765.627668569
+      ],
+      "gsd_m": [
+        0.0481,
+        0.0481
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 5,
+      "label_pixel_share": 0.06734,
+      "median_component_m2": 2.193,
+      "share_under_10m2": 1.0
+    },
+    {
+      "file": "kakuma_15_tile_19_chip_11.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04810467577448528,
+        0.0,
+        705602.2877322807,
+        0.0,
+        -0.04810467577448528,
+        413030.4920133833
+      ],
+      "gsd_m": [
+        0.0481,
+        0.0481
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kakuma_15_tile_1_chip_16.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04810467577448528,
+        0.0,
+        704609.1667009165,
+        0.0,
+        -0.04810467577448528,
+        412505.95862873836
+      ],
+      "gsd_m": [
+        0.0481,
+        0.0481
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kakuma_15_tile_21_chip_16.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04810467577448528,
+        0.0,
+        705447.4868856384,
+        0.0,
+        -0.04810467577448528,
+        414231.18472071446
+      ],
+      "gsd_m": [
+        0.0481,
+        0.0481
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kakuma_15_tile_22_chip_6.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04810467577448528,
+        0.0,
+        705648.6125350515,
+        0.0,
+        -0.04810467577448528,
+        414717.9559348765
+      ],
+      "gsd_m": [
+        0.0481,
+        0.0481
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kakuma_15_tile_25_chip_18.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04810467577448528,
+        0.0,
+        705868.2103799621,
+        0.0,
+        -0.04810467577448528,
+        412193.9998063408
+      ],
+      "gsd_m": [
+        0.0481,
+        0.0481
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kakuma_15_tile_26_chip_7.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04810467577448528,
+        0.0,
+        705933.4403203123,
+        0.0,
+        -0.04810467577448528,
+        412880.35732029116
+      ],
+      "gsd_m": [
+        0.0481,
+        0.0481
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kakuma_15_tile_2_chip_115.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04810467577448528,
+        0.0,
+        704372.2030680514,
+        0.0,
+        -0.04810467577448528,
+        412749.75312556344
+      ],
+      "gsd_m": [
+        0.0481,
+        0.0481
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kakuma_15_tile_2_chip_37.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04810467577448528,
+        0.0,
+        704389.8574840605,
+        0.0,
+        -0.04810467577448528,
+        412791.1231467295
+      ],
+      "gsd_m": [
+        0.0481,
+        0.0481
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 2,
+      "label_pixel_share": 0.00797,
+      "median_component_m2": 0.604,
+      "share_under_10m2": 1.0
+    },
+    {
+      "file": "kakuma_15_tile_2_chip_63.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04810467577448528,
+        0.0,
+        704542.7822483475,
+        0.0,
+        -0.04810467577448528,
+        412819.69732413953
+      ],
+      "gsd_m": [
+        0.0481,
+        0.0481
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kakuma_15_tile_2_chip_9.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04810467577448528,
+        0.0,
+        704412.0818442683,
+        0.0,
+        -0.04810467577448528,
+        412587.97710093384
+      ],
+      "gsd_m": [
+        0.0481,
+        0.0481
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.00449,
+      "median_component_m2": 0.68,
+      "share_under_10m2": 1.0
+    },
+    {
+      "file": "kakuma_15_tile_32_chip_11.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04810467577448528,
+        0.0,
+        706672.4243495599,
+        0.0,
+        -0.04810467577448528,
+        411691.7388865794
+      ],
+      "gsd_m": [
+        0.0481,
+        0.0481
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kakuma_15_tile_9_chip_14.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04810467577448528,
+        0.0,
+        705186.903856968,
+        0.0,
+        -0.04810467577448528,
+        412370.9288038394
+      ],
+      "gsd_m": [
+        0.0481,
+        0.0481
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kakuma_17_tile_10_chip_21.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04970673029128144,
+        0.0,
+        708331.1114850497,
+        0.0,
+        -0.04970673029128144,
+        410217.41598800675
+      ],
+      "gsd_m": [
+        0.04971,
+        0.04971
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kakuma_17_tile_11_chip_21.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04970673029128144,
+        0.0,
+        708378.1340519052,
+        0.0,
+        -0.04970673029128144,
+        410600.3566381708
+      ],
+      "gsd_m": [
+        0.04971,
+        0.04971
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kakuma_17_tile_12_chip_16.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04970673029128144,
+        0.0,
+        708398.8617584367,
+        0.0,
+        -0.04970673029128144,
+        411182.96922391484
+      ],
+      "gsd_m": [
+        0.04971,
+        0.04971
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.00623,
+      "median_component_m2": 1.008,
+      "share_under_10m2": 1.0
+    },
+    {
+      "file": "kakuma_17_tile_12_chip_42.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04970673029128144,
+        0.0,
+        708162.4068424411,
+        0.0,
+        -0.04970673029128144,
+        411417.13763031707
+      ],
+      "gsd_m": [
+        0.04971,
+        0.04971
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kakuma_17_tile_13_chip_29.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04970673029128144,
+        0.0,
+        708491.415690239,
+        0.0,
+        -0.04970673029128144,
+        411585.09667197126
+      ],
+      "gsd_m": [
+        0.04971,
+        0.04971
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kakuma_17_tile_14_chip_16.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04970673029128144,
+        0.0,
+        708269.9722067914,
+        0.0,
+        -0.04970673029128144,
+        412043.74067236896
+      ],
+      "gsd_m": [
+        0.04971,
+        0.04971
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kakuma_17_tile_15_chip_19.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04970673029128144,
+        0.0,
+        708887.3297970091,
+        0.0,
+        -0.04970673029128144,
+        410393.47722669836
+      ],
+      "gsd_m": [
+        0.04971,
+        0.04971
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kakuma_17_tile_16_chip_20.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04970673029128144,
+        0.0,
+        708761.1244087996,
+        0.0,
+        -0.04970673029128144,
+        410559.5971193318
+      ],
+      "gsd_m": [
+        0.04971,
+        0.04971
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.00381,
+      "median_component_m2": 0.618,
+      "share_under_10m2": 1.0
+    },
+    {
+      "file": "kakuma_17_tile_16_chip_7.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04970673029128144,
+        0.0,
+        709071.0458721657,
+        0.0,
+        -0.04970673029128144,
+        410776.2190499413
+      ],
+      "gsd_m": [
+        0.04971,
+        0.04971
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.00333,
+      "median_component_m2": 0.539,
+      "share_under_10m2": 1.0
+    },
+    {
+      "file": "kakuma_17_tile_17_chip_33.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04970673029128144,
+        0.0,
+        709006.3277093264,
+        0.0,
+        -0.04970673029128144,
+        411211.2026467203
+      ],
+      "gsd_m": [
+        0.04971,
+        0.04971
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kakuma_17_tile_18_chip_2.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04970673029128144,
+        0.0,
+        708677.418274989,
+        0.0,
+        -0.04970673029128144,
+        411615.6663111004
+      ],
+      "gsd_m": [
+        0.04971,
+        0.04971
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.00475,
+      "median_component_m2": 0.769,
+      "share_under_10m2": 1.0
+    },
+    {
+      "file": "kakuma_17_tile_18_chip_46.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04970673029128144,
+        0.0,
+        708891.6045758141,
+        0.0,
+        -0.04970673029128144,
+        411882.69086622517
+      ],
+      "gsd_m": [
+        0.04971,
+        0.04971
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kakuma_17_tile_1_chip_2.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04970673029128144,
+        0.0,
+        707632.8313379177,
+        0.0,
+        -0.04970673029128144,
+        410917.2370437776
+      ],
+      "gsd_m": [
+        0.04971,
+        0.04971
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.00349,
+      "median_component_m2": 0.566,
+      "share_under_10m2": 1.0
+    },
+    {
+      "file": "kakuma_17_tile_1_chip_46.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04970673029128144,
+        0.0,
+        707377.7861047932,
+        0.0,
+        -0.04970673029128144,
+        410473.8530095794
+      ],
+      "gsd_m": [
+        0.04971,
+        0.04971
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.0061,
+      "median_component_m2": 0.988,
+      "share_under_10m2": 1.0
+    },
+    {
+      "file": "kakuma_17_tile_1_chip_72.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04970673029128144,
+        0.0,
+        707449.0158493005,
+        0.0,
+        -0.04970673029128144,
+        410506.3612111899
+      ],
+      "gsd_m": [
+        0.04971,
+        0.04971
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kakuma_17_tile_22_chip_5.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04970673029128144,
+        0.0,
+        709306.3575333646,
+        0.0,
+        -0.04970673029128144,
+        411313.8470447718
+      ],
+      "gsd_m": [
+        0.04971,
+        0.04971
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kakuma_17_tile_2_chip_29.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04970673029128144,
+        0.0,
+        707384.8444604946,
+        0.0,
+        -0.04970673029128144,
+        410991.4988988328
+      ],
+      "gsd_m": [
+        0.04971,
+        0.04971
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kakuma_17_tile_2_chip_55.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04970673029128144,
+        0.0,
+        707464.9220029938,
+        0.0,
+        -0.04970673029128144,
+        411330.6479196102
+      ],
+      "gsd_m": [
+        0.04971,
+        0.04971
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kakuma_17_tile_5_chip_22.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04970673029128144,
+        0.0,
+        707905.3733401048,
+        0.0,
+        -0.04970673029128144,
+        410347.6973281001
+      ],
+      "gsd_m": [
+        0.04971,
+        0.04971
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kakuma_17_tile_6_chip_29.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04970673029128144,
+        0.0,
+        707768.1330577707,
+        0.0,
+        -0.04970673029128144,
+        410749.5265357748
+      ],
+      "gsd_m": [
+        0.04971,
+        0.04971
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.01067,
+      "median_component_m2": 1.727,
+      "share_under_10m2": 1.0
+    },
+    {
+      "file": "kakuma_17_tile_6_chip_55.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04970673029128144,
+        0.0,
+        707785.3812931817,
+        0.0,
+        -0.04970673029128144,
+        410875.1354432209
+      ],
+      "gsd_m": [
+        0.04971,
+        0.04971
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kakuma_17_tile_7_chip_1.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04970673029128144,
+        0.0,
+        707780.311206692,
+        0.0,
+        -0.04970673029128144,
+        411285.4645017755
+      ],
+      "gsd_m": [
+        0.04971,
+        0.04971
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 6,
+      "label_pixel_share": 0.07185,
+      "median_component_m2": 2.301,
+      "share_under_10m2": 1.0
+    },
+    {
+      "file": "kakuma_17_tile_7_chip_36.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04970673029128144,
+        0.0,
+        707946.182565674,
+        0.0,
+        -0.04970673029128144,
+        411047.4189704105
+      ],
+      "gsd_m": [
+        0.04971,
+        0.04971
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kakuma_17_tile_8_chip_26.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.04970673029128144,
+        0.0,
+        708077.8059874853,
+        0.0,
+        -0.04970673029128144,
+        411580.57335951476
+      ],
+      "gsd_m": [
+        0.04971,
+        0.04971
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kalobeyei_01_tile_10_chip_12.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.06147792942333702,
+        0.0,
+        680960.186114993,
+        0.0,
+        -0.06147792942333702,
+        417013.4528702694
+      ],
+      "gsd_m": [
+        0.06148,
+        0.06148
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kalobeyei_01_tile_1_chip_13.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.06147792942333702,
+        0.0,
+        679817.3114070131,
+        0.0,
+        -0.06147792942333702,
+        416831.60115503526
+      ],
+      "gsd_m": [
+        0.06148,
+        0.06148
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kalobeyei_01_tile_4_chip_3.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.06147792942333702,
+        0.0,
+        680488.8963080338,
+        0.0,
+        -0.06147792942333702,
+        416372.7913677489
+      ],
+      "gsd_m": [
+        0.06148,
+        0.06148
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kalobeyei_01_tile_5_chip_3.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.06147792942333702,
+        0.0,
+        680245.4437075172,
+        0.0,
+        -0.06147792942333702,
+        416677.475985971
+      ],
+      "gsd_m": [
+        0.06148,
+        0.06148
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.00562,
+      "median_component_m2": 1.391,
+      "share_under_10m2": 1.0
+    },
+    {
+      "file": "kalobeyei_01_tile_6_chip_17.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.06147792942333702,
+        0.0,
+        680470.5758850655,
+        0.0,
+        -0.06147792942333702,
+        417318.13748849154
+      ],
+      "gsd_m": [
+        0.06148,
+        0.06148
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kalobeyei_01_tile_8_chip_24.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.06147792942333702,
+        0.0,
+        680811.7783933652,
+        0.0,
+        -0.06147792942333702,
+        416096.6939867087
+      ],
+      "gsd_m": [
+        0.06148,
+        0.06148
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kalobeyei_01_tile_9_chip_5.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.06147792942333702,
+        0.0,
+        680588.2446419818,
+        0.0,
+        -0.06147792942333702,
+        416684.54594785464
+      ],
+      "gsd_m": [
+        0.06148,
+        0.06148
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kalobeyei_03_tile_11_chip_12.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.05992329817833174,
+        0.0,
+        694135.1040062144,
+        0.0,
+        -0.05992329817833174,
+        415503.3648790804
+      ],
+      "gsd_m": [
+        0.05992,
+        0.05992
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.00107,
+      "median_component_m2": 0.251,
+      "share_under_10m2": 1.0
+    },
+    {
+      "file": "kalobeyei_03_tile_11_chip_39.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.05992329817833174,
+        0.0,
+        694506.568531622,
+        0.0,
+        -0.05992329817833174,
+        415800.9439778339
+      ],
+      "gsd_m": [
+        0.05992,
+        0.05992
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kalobeyei_03_tile_12_chip_16.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.05992329817833174,
+        0.0,
+        694233.018675438,
+        0.0,
+        -0.05992329817833174,
+        416381.00150420016
+      ],
+      "gsd_m": [
+        0.05992,
+        0.05992
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kalobeyei_03_tile_13_chip_19.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.05992329817833174,
+        0.0,
+        694259.7444664254,
+        0.0,
+        -0.05992329817833174,
+        416513.55183977063
+      ],
+      "gsd_m": [
+        0.05992,
+        0.05992
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kalobeyei_03_tile_16_chip_23.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.05992329817833174,
+        0.0,
+        694614.9098547285,
+        0.0,
+        -0.05992329817833174,
+        415785.30399700935
+      ],
+      "gsd_m": [
+        0.05992,
+        0.05992
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kalobeyei_03_tile_17_chip_27.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.05992329817833174,
+        0.0,
+        694881.6284549203,
+        0.0,
+        -0.05992329817833174,
+        416304.000066041
+      ],
+      "gsd_m": [
+        0.05992,
+        0.05992
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kalobeyei_03_tile_17_chip_53.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.05992329817833174,
+        0.0,
+        694831.1730378539,
+        0.0,
+        -0.05992329817833174,
+        416168.6932587543
+      ],
+      "gsd_m": [
+        0.05992,
+        0.05992
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kalobeyei_03_tile_1_chip_22.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.05992329817833174,
+        0.0,
+        693425.8518489759,
+        0.0,
+        -0.05992329817833174,
+        415584.1414850247
+      ],
+      "gsd_m": [
+        0.05992,
+        0.05992
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.00119,
+      "median_component_m2": 0.28,
+      "share_under_10m2": 1.0
+    },
+    {
+      "file": "kalobeyei_03_tile_1_chip_49.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.05992329817833174,
+        0.0,
+        693337.9443705482,
+        0.0,
+        -0.05992329817833174,
+        415585.39987428644
+      ],
+      "gsd_m": [
+        0.05992,
+        0.05992
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kalobeyei_03_tile_1_chip_75.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.05992329817833174,
+        0.0,
+        693369.4041020917,
+        0.0,
+        -0.05992329817833174,
+        415697.87590496725
+      ],
+      "gsd_m": [
+        0.05992,
+        0.05992
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kalobeyei_03_tile_22_chip_3.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.05992329817833174,
+        0.0,
+        695123.1792698769,
+        0.0,
+        -0.05992329817833174,
+        416146.70140832296
+      ],
+      "gsd_m": [
+        0.05992,
+        0.05992
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kalobeyei_03_tile_2_chip_22.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.05992329817833174,
+        0.0,
+        693504.1116763966,
+        0.0,
+        -0.05992329817833174,
+        416214.05519547535
+      ],
+      "gsd_m": [
+        0.05992,
+        0.05992
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kalobeyei_03_tile_6_chip_12.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.05992329817833174,
+        0.0,
+        693871.5014175281,
+        0.0,
+        -0.05992329817833174,
+        415963.03649940627
+      ],
+      "gsd_m": [
+        0.05992,
+        0.05992
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "kalobeyei_03_tile_7_chip_18.tif",
+      "georeferenced": true,
+      "crs": "EPSG:32636",
+      "affine": [
+        0.05992329817833174,
+        0.0,
+        693730.2022804236,
+        0.0,
+        -0.05992329817833174,
+        416247.6122424552
+      ],
+      "gsd_m": [
+        0.05992,
+        0.05992
+      ],
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 4,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    }
+  ]
+}

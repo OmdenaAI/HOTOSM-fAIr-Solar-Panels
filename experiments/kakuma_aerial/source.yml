@@ -1,0 +1,27 @@
+dataset: KakumaAerial v1.0.0, chipped building+solar segmentation (Kakuma/Kalobeyei,
+  Kenya)
+url: https://zenodo.org/records/14607339/files/chipped_segmentation-background-building-solar.zip
+record: https://doi.org/10.5281/zenodo.14607339
+licence: CC-BY-4.0 (Zenodo record). Labels partly OSM-derived (ODbL); OAM imagery
+  scenes carry their own licences, not in the record
+redistribute_imagery: unverified (OAM per-scene licence)
+sha256:
+  overlay_source_files:
+    kakuma_17_tile_7_chip_1.tif: 51cedd95d443fd042437082380418172d6db1c7e9b0b345f4f0da41e793a7768
+    kakuma_15_tile_18_chip_2.tif: f114ab054229a90908700fa48f1de040b5b47b4b276c67d766ec47ffbb8c68bb
+    kakuma_17_tile_6_chip_29.tif: af8b670a15e096a3d4a090d07abe3381c5a8331a33d6674010d80783a06e6970
+  archive:
+    chipped_building_solar.zip: aea5c4115ec3b0518e31d3fc3c5142de5a402d6709075b6bab4aaba403f130f8
+download_date:
+  kakuma_17_tile_7_chip_1.tif: '2026-10-25'
+  kakuma_15_tile_18_chip_2.tif: '2026-10-25'
+  kakuma_17_tile_6_chip_29.tif: '2026-10-25'
+download_date_note: file modification time of the local copy in data/raw; the original
+  download log was not kept
+local_path: data/raw (see experiments/_common/run_dataset.py)
+archive_check:
+  file: chipped_segmentation-background-building-solar.zip
+  md5_published_by_zenodo: d7536a1e6ca1beb237193fe097fbee3d
+  md5_local: d7536a1e6ca1beb237193fe097fbee3d
+  md5_matches: true
+  local_file_name: chipped_building_solar.zip

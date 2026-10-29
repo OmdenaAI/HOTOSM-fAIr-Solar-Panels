@@ -1,0 +1,25 @@
+dataset: BDAPPV, IGN subset (France)
+url: https://zenodo.org/records/7358126/files/bdappv.zip
+record: https://doi.org/10.5281/zenodo.7358126
+licence: 'Zenodo record: CC-BY-4.0 (read from the API). IGN imagery subset: Licence
+  Ouverte 2.0; Google subset excluded (Google terms)'
+redistribute_imagery: confirm IGN Open Licence 2.0 terms against the record before
+  committing imagery
+sha256:
+  overlay_source_files:
+    ADXQG6A1FCIEDW.png: 4208091147530ab66b40b2cbcd4eddc2d92e182b7a6a8d88e1838ba5c7c4cabb
+    AFVYY5C8DBLCOV.png: 9dd86c1dc4d9ab0a58b9c97656bd16a78693b1ffefb547c4d25444a1c4e401cd
+    AEAOI322BIUYVC.png: 5e160a563a6ecd45d2b209cb9e04c01dbf1e9b0b8917e9533889b4b37fa91f80
+download_date:
+  ADXQG6A1FCIEDW.png: '2026-10-25'
+  AFVYY5C8DBLCOV.png: '2026-10-25'
+  AEAOI322BIUYVC.png: '2026-10-25'
+download_date_note: file modification time of the local copy in data/raw; the original
+  download log was not kept
+local_path: data/raw (see experiments/_common/run_dataset.py)
+archive_check:
+  file: bdappv.zip
+  md5_published_by_zenodo: 45f99b4964b0e0e756c7d25c2ae52740
+  md5_local: null
+  note: archive not kept locally; only the sampled files are hashed above, so the
+    sample cannot be tied to the archive checksum

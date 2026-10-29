@@ -1,0 +1,5 @@
+{
+  "testable": false,
+  "reason": "no CRS and/or identity affine in the file: pixel to ground mapping is undefined",
+  "file": "PV01_325122_1203837.bmp"
+}

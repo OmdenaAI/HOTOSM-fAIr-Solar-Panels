@@ -1,0 +1,27 @@
+dataset: Jiang et al. multi-resolution PV dataset, PV01 (0.10 m aerial)
+url: https://zenodo.org/records/5171712/files/PV01.zip
+record: https://doi.org/10.5281/zenodo.5171712
+licence: CC-BY-4.0 (read from the Zenodo API metadata, record 5171712). Underlying
+  aerial-imagery rights not stated
+redistribute_imagery: as published under CC-BY-4.0; imagery rights not separately
+  stated
+sha256:
+  overlay_source_files:
+    PV01_325122_1203837.bmp: 9d1ad5279f90a54bfed220d02626609d46e744f3c620040623dc9a093c594782
+    PV01_325288_1203848.bmp: ab55d78f5ec0ca44a868804edc13ee433a18b63ec86222c2cd2d76be1389098f
+    PV01_325154_1203810.bmp: 46fa8e569111bd4e4c4cae2c9a8bc56f68b067b4f2c74790142b73d02e62a0f0
+  archive:
+    PV01.zip: 01cfb64edc427f6a73a81a401d791853cfaa92e6d830d1a49115c7aca753a93b
+download_date:
+  PV01_325122_1203837.bmp: '2026-10-25'
+  PV01_325288_1203848.bmp: '2026-10-25'
+  PV01_325154_1203810.bmp: '2026-10-25'
+download_date_note: file modification time of the local copy in data/raw; the original
+  download log was not kept
+local_path: data/raw (see experiments/_common/run_dataset.py)
+archive_check:
+  file: PV01.zip
+  md5_published_by_zenodo: c4a02b4a2cc6364284bc8610f46539c8
+  md5_local: c4a02b4a2cc6364284bc8610f46539c8
+  md5_matches: true
+  local_file_name: PV01.zip

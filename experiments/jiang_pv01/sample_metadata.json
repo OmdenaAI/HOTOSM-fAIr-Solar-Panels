@@ -1,0 +1,828 @@
+{
+  "dataset": "jiang_pv01",
+  "label_unit": "binary mask BMP (non-zero = PV)",
+  "files_in_local_folder": 45,
+  "files_profiled": 45,
+  "georeferenced_files_profiled": 0,
+  "crs_values": [],
+  "gsd_m_range_from_affine": null,
+  "gsd_published_m": 0.1,
+  "image_size_px": [
+    [
+      256,
+      256
+    ]
+  ],
+  "bands": [
+    3
+  ],
+  "dtype": [
+    "uint8"
+  ],
+  "label_components_total": 64,
+  "median_of_per_file_median_component_m2": 16.564999999999998,
+  "overlay_files": [
+    "PV01_325122_1203837.bmp",
+    "PV01_325288_1203848.bmp",
+    "PV01_325154_1203810.bmp"
+  ],
+  "overlay_bytes": 721986,
+  "alignment_check": [
+    {
+      "file": "PV01_325122_1203837.bmp",
+      "edge_pixels": 1514,
+      "best_shift_px": [
+        0,
+        0
+      ],
+      "score_at_0": 226.5,
+      "score_mean_shifted": 111.23
+    },
+    {
+      "file": "PV01_325288_1203848.bmp",
+      "edge_pixels": 1108,
+      "best_shift_px": [
+        -1,
+        -3
+      ],
+      "score_at_0": 225.77,
+      "score_mean_shifted": 131.5
+    },
+    {
+      "file": "PV01_325154_1203810.bmp",
+      "edge_pixels": 1622,
+      "best_shift_px": [
+        -1,
+        0
+      ],
+      "score_at_0": 292.34,
+      "score_mean_shifted": 139.14
+    }
+  ],
+  "alignment_method": "label-edge pixels shifted -8..+8 px in x and y; best_shift_px is the shift with the strongest image gradient under the edge ([0,0] = labels sit on image edges)",
+  "per_file": [
+    {
+      "file": "PV01_324942_1203839.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.01901,
+      "median_component_m2": 12.46,
+      "share_under_10m2": 0.0
+    },
+    {
+      "file": "PV01_324942_1203842.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.07422,
+      "median_component_m2": 48.64,
+      "share_under_10m2": 0.0
+    },
+    {
+      "file": "PV01_324951_1203793.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.0584,
+      "median_component_m2": 38.27,
+      "share_under_10m2": 0.0
+    },
+    {
+      "file": "PV01_324951_1203795.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.07323,
+      "median_component_m2": 47.99,
+      "share_under_10m2": 0.0
+    },
+    {
+      "file": "PV01_324956_1203801.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.00441,
+      "median_component_m2": 2.89,
+      "share_under_10m2": 1.0
+    },
+    {
+      "file": "PV01_324956_1203803.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 2,
+      "label_pixel_share": 0.02823,
+      "median_component_m2": 9.25,
+      "share_under_10m2": 0.5
+    },
+    {
+      "file": "PV01_324958_1203801.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.00317,
+      "median_component_m2": 2.08,
+      "share_under_10m2": 1.0
+    },
+    {
+      "file": "PV01_324958_1203803.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.04276,
+      "median_component_m2": 28.02,
+      "share_under_10m2": 0.0
+    },
+    {
+      "file": "PV01_324972_1203798.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.00896,
+      "median_component_m2": 5.87,
+      "share_under_10m2": 1.0
+    },
+    {
+      "file": "PV01_324972_1203801.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.03404,
+      "median_component_m2": 22.31,
+      "share_under_10m2": 0.0
+    },
+    {
+      "file": "PV01_324981_1203795.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.0892,
+      "median_component_m2": 58.46,
+      "share_under_10m2": 0.0
+    },
+    {
+      "file": "PV01_325120_1203763.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.06395,
+      "median_component_m2": 41.91,
+      "share_under_10m2": 0.0
+    },
+    {
+      "file": "PV01_325122_1203763.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.01524,
+      "median_component_m2": 9.99,
+      "share_under_10m2": 1.0
+    },
+    {
+      "file": "PV01_325122_1203834.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 2,
+      "label_pixel_share": 0.04459,
+      "median_component_m2": 14.61,
+      "share_under_10m2": 0.0
+    },
+    {
+      "file": "PV01_325122_1203837.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 2,
+      "label_pixel_share": 0.13612,
+      "median_component_m2": 44.605,
+      "share_under_10m2": 0.0
+    },
+    {
+      "file": "PV01_325122_1203840.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 2,
+      "label_pixel_share": 0.03906,
+      "median_component_m2": 12.8,
+      "share_under_10m2": 0.5
+    },
+    {
+      "file": "PV01_325122_1203842.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 3,
+      "label_pixel_share": 0.08012,
+      "median_component_m2": 21.25,
+      "share_under_10m2": 0.333
+    },
+    {
+      "file": "PV01_325122_1203845.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 2,
+      "label_pixel_share": 0.03987,
+      "median_component_m2": 13.065,
+      "share_under_10m2": 0.0
+    },
+    {
+      "file": "PV01_325122_1203848.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 2,
+      "label_pixel_share": 0.02103,
+      "median_component_m2": 6.89,
+      "share_under_10m2": 0.5
+    },
+    {
+      "file": "PV01_325122_1203850.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.01422,
+      "median_component_m2": 9.32,
+      "share_under_10m2": 1.0
+    },
+    {
+      "file": "PV01_325124_1203845.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.00459,
+      "median_component_m2": 3.01,
+      "share_under_10m2": 1.0
+    },
+    {
+      "file": "PV01_325124_1203848.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 2,
+      "label_pixel_share": 0.05652,
+      "median_component_m2": 18.52,
+      "share_under_10m2": 0.0
+    },
+    {
+      "file": "PV01_325131_1203823.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.02917,
+      "median_component_m2": 19.12,
+      "share_under_10m2": 0.0
+    },
+    {
+      "file": "PV01_325131_1203826.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.05232,
+      "median_component_m2": 34.29,
+      "share_under_10m2": 0.0
+    },
+    {
+      "file": "PV01_325133_1203826.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 0,
+      "label_pixel_share": 0.0
+    },
+    {
+      "file": "PV01_325154_1203810.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 2,
+      "label_pixel_share": 0.10719,
+      "median_component_m2": 35.125,
+      "share_under_10m2": 0.0
+    },
+    {
+      "file": "PV01_325154_1203812.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 2,
+      "label_pixel_share": 0.03136,
+      "median_component_m2": 10.275,
+      "share_under_10m2": 0.5
+    },
+    {
+      "file": "PV01_325159_1203813.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 5,
+      "label_pixel_share": 0.05354,
+      "median_component_m2": 7.91,
+      "share_under_10m2": 0.6
+    },
+    {
+      "file": "PV01_325159_1203815.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 3,
+      "label_pixel_share": 0.0121,
+      "median_component_m2": 2.03,
+      "share_under_10m2": 1.0
+    },
+    {
+      "file": "PV01_325173_1203750.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.07027,
+      "median_component_m2": 46.05,
+      "share_under_10m2": 0.0
+    },
+    {
+      "file": "PV01_325173_1203753.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.01868,
+      "median_component_m2": 12.24,
+      "share_under_10m2": 0.0
+    },
+    {
+      "file": "PV01_325228_1203843.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.00305,
+      "median_component_m2": 2.0,
+      "share_under_10m2": 1.0
+    },
+    {
+      "file": "PV01_325228_1203845.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.09319,
+      "median_component_m2": 61.07,
+      "share_under_10m2": 0.0
+    },
+    {
+      "file": "PV01_325228_1203848.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.0058,
+      "median_component_m2": 3.8,
+      "share_under_10m2": 1.0
+    },
+    {
+      "file": "PV01_325237_1203816.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.01958,
+      "median_component_m2": 12.83,
+      "share_under_10m2": 0.0
+    },
+    {
+      "file": "PV01_325239_1203816.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.06184,
+      "median_component_m2": 40.53,
+      "share_under_10m2": 0.0
+    },
+    {
+      "file": "PV01_325246_1203821.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.00839,
+      "median_component_m2": 5.5,
+      "share_under_10m2": 1.0
+    },
+    {
+      "file": "PV01_325279_1203778.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.04666,
+      "median_component_m2": 30.58,
+      "share_under_10m2": 0.0
+    },
+    {
+      "file": "PV01_325281_1203778.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.00122,
+      "median_component_m2": 0.8,
+      "share_under_10m2": 1.0
+    },
+    {
+      "file": "PV01_325288_1203848.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 2,
+      "label_pixel_share": 0.10959,
+      "median_component_m2": 35.91,
+      "share_under_10m2": 0.0
+    },
+    {
+      "file": "PV01_325290_1203775.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 2,
+      "label_pixel_share": 0.06645,
+      "median_component_m2": 21.775,
+      "share_under_10m2": 0.0
+    },
+    {
+      "file": "PV01_325290_1203778.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.04601,
+      "median_component_m2": 30.15,
+      "share_under_10m2": 0.0
+    },
+    {
+      "file": "PV01_325290_1203848.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 2,
+      "label_pixel_share": 0.10028,
+      "median_component_m2": 32.86,
+      "share_under_10m2": 0.5
+    },
+    {
+      "file": "PV01_325321_1205486.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.00134,
+      "median_component_m2": 0.88,
+      "share_under_10m2": 1.0
+    },
+    {
+      "file": "PV01_325321_1205489.bmp",
+      "georeferenced": false,
+      "crs": null,
+      "affine": null,
+      "gsd_m": null,
+      "size_px": [
+        256,
+        256
+      ],
+      "bands": 3,
+      "dtype": "uint8",
+      "components": 1,
+      "label_pixel_share": 0.10429,
+      "median_component_m2": 68.35,
+      "share_under_10m2": 0.0
+    }
+  ]
+}
