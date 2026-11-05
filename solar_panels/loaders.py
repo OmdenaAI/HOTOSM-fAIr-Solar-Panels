@@ -19,6 +19,8 @@ from PIL import Image
 from shapely.geometry import shape
 from shapely.ops import transform as geom_transform
 
+from .geom import polygon_parts
+
 IMAGE_SUFFIXES = {".tif", ".tiff", ".png", ".jpg", ".jpeg", ".bmp"}
 
 
@@ -56,6 +58,42 @@ def read_rgb(path: Path):
 
 
 # Bradbury / Duke (Figshare)
+def _bradbury_native(images_dir: Path, records: list, limit: int):
+    """Yield tuples for the native Figshare JSON using its pixel-space polygon vertices."""
+    from shapely.geometry import Polygon
+
+    groups: dict[str, list] = defaultdict(list)
+    for r in records:
+        groups[str(r["image_name"]).lower()].append(r)
+    count = 0
+    for p in sorted(q for q in images_dir.rglob("*") if q.is_file() and q.suffix.lower() in {".tif", ".tiff"}):
+        recs = groups.get(p.stem.lower())
+        if not recs:
+            continue
+        arr, crs, aff = read_rgb(p)
+        polygons, issues = [], []
+        for r in recs:
+            verts = r["polygon_vertices_pixels"]
+            if verts and not isinstance(verts[0], (list, tuple)):    # one point stored as a flat [x, y]
+                verts = [verts]
+            if len(verts) < 3:                                       # polygons 8722 and 11251 in the full file
+                issues.append(f"skipped polygon {r.get('polygon_id')}: {len(verts)} vertex(es), not a polygon")
+                continue
+            poly = Polygon(verts)
+            if not poly.is_valid:
+                poly = poly.buffer(0)
+            polygons.extend(polygon_parts(poly))
+        provenance = dict(
+            source="bradbury", image_path=str(p), crs=crs, license="CC0-1.0",
+            url="https://doi.org/10.6084/m9.figshare.3385780",
+            city=recs[0].get("city"), resolution_m=recs[0].get("resolution"), loader_issues=issues,
+        )
+        yield "bradbury", p.name, arr, polygons, provenance, crs, aff
+        count += 1
+        if count >= limit:
+            return
+
+
 def read_bradbury_local(images_dir: Path, annotations: Path, limit: int):
     """Match Bradbury GeoJSON feature.properties.image_name to local georeferenced USGS TIFFs.
 
@@ -73,8 +111,12 @@ def read_bradbury_local(images_dir: Path, annotations: Path, limit: int):
         ) from exc
 
     data = json.loads(Path(annotations).read_text(encoding="utf-8"))
+    if "polygons" in data and data.get("type") != "FeatureCollection":
+        # Native Figshare SolarArrayPolygons.json: records carry pixel vertices directly.
+        yield from _bradbury_native(Path(images_dir), data["polygons"], limit)
+        return
     if data.get("type") != "FeatureCollection":
-        raise ValueError("Expected Bradbury SolarArrayPolygons.geojson FeatureCollection")
+        raise ValueError("Expected Bradbury SolarArrayPolygons.json ('polygons') or a GeoJSON FeatureCollection")
     groups: dict[str, list] = defaultdict(list)
     for f in data["features"]:
         p = f.get("properties") or {}
@@ -217,26 +259,96 @@ def _mask_to_polygons(mask: np.ndarray):
 
 
 # Queens NYC (Zenodo — local)
-def read_queens_local(data_dir: Path, limit: int):
+QUEENS_IMAGE_SUFFIXES = {".tif", ".tiff", ".jp2"}
+
+
+def _queens_shapes_to_polygons(shapes: list) -> tuple[list, list[str]]:
+    """Queens labelme shapes -> polygons. `pv` shapes are panels; `notpv` shapes are holes inside them.
+
+    Every `notpv` shape in the full label set lies at least 90% inside a `pv` polygon, so each hole is cut out of
+    the panel polygons it touches. Invalid polygons are repaired; shapes with other labels are ignored.
+    """
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    from shapely.validation import make_valid
+
+    issues, repaired, short, other = [], 0, 0, set()
+    pv, holes = [], []
+    for sh in shapes:
+        label, pts = sh.get("label"), sh.get("points") or []
+        if label not in ("pv", "notpv"):
+            other.add(str(label))
+            continue
+        if len(pts) < 3:
+            short += 1
+            continue
+        g = Polygon(pts)
+        if not g.is_valid:
+            g, repaired = make_valid(g), repaired + 1
+        (pv if label == "pv" else holes).append(g)
+    hole_union = unary_union(holes) if holes else None
+    out, cut = [], 0
+    for g in pv:
+        if hole_union is not None and g.intersects(hole_union):
+            g, cut = g.difference(hole_union), cut + 1
+        out.extend(polygon_parts(g))
+    if cut:
+        issues.append(f"{cut} panel polygon(s) had notpv holes cut out")
+    if repaired:
+        issues.append(f"{repaired} invalid polygon(s) repaired")
+    if short:
+        issues.append(f"{short} shape(s) with fewer than 3 points skipped")
+    if other:
+        issues.append(f"ignored shapes with label(s): {', '.join(sorted(other))}")
+    return out, issues
+
+
+def _queens_labelme(img_files: list, json_dir: Path, limit: int, include_empty: bool):
+    count = 0
+    for p in img_files:
+        jf = json_dir / f"{p.stem}.json"
+        if not jf.exists():
+            continue
+        polygons, issues = _queens_shapes_to_polygons(json.loads(jf.read_text(encoding="utf-8")).get("shapes", []))
+        if not polygons and not include_empty:
+            continue                                   # 30% of tiles hold no panel; do not spend the limit on them
+        arr, crs, aff = read_rgb(p)
+        prov = dict(
+            source="queens", image_path=str(p), crs=crs,
+            license="CC-BY-4.0 (labels); verify orthoimagery rights",
+            url="https://doi.org/10.5281/zenodo.15084216", loader_issues=issues,
+        )
+        yield "queens", p.name, arr, polygons, prov, crs, aff
+        count += 1
+        if count >= limit:
+            return
+
+
+def read_queens_local(data_dir: Path, limit: int, include_empty: bool = False):
     """Read Queens NYC orthophoto tiles + polygon labels from a local folder.
 
-    Expected layout:
-      data_dir/images/*.tif   (georeferenced orthophoto tiles)
-      data_dir/labels.geojson  (PV polygon labels in geographic coordinates)
-    OR
-      data_dir/masks/*.png    (binary PV masks)
-      data_dir/images/*.tif
+    Tiles are .jp2 (as on Zenodo) or .tif in data_dir/images. Labels, in order of preference:
+      data_dir/labels/json/<tile>.json  or  data_dir/json/<tile>.json   (labelme: `pv` polygons, `notpv` holes)
+      data_dir/labels.geojson                                          (PV polygons in geographic coordinates)
+      data_dir/masks/<tile>.png  (or mask/, labels/mask/)              (binary PV masks)
+    Tiles without any panel are skipped unless include_empty is True.
     """
     data_dir = Path(data_dir)
     images_dir = data_dir / "images"
     labels_file = data_dir / "labels.geojson"
-    masks_dir = data_dir / "masks"
+    masks_dir = next((d for d in (data_dir / "masks", data_dir / "mask", data_dir / "labels" / "mask") if d.is_dir()),
+                     data_dir / "masks")
 
     img_files = sorted(
-        p for p in images_dir.rglob("*") if p.is_file() and p.suffix.lower() in {".tif", ".tiff"}
+        p for p in images_dir.rglob("*") if p.is_file() and p.suffix.lower() in QUEENS_IMAGE_SUFFIXES
     )
     if not img_files:
         raise ValueError(f"No images found under {images_dir}")
+
+    json_dir = next((d for d in (data_dir / "labels" / "json", data_dir / "json") if d.is_dir()), None)
+    if json_dir is not None:
+        yield from _queens_labelme(img_files, json_dir, limit, include_empty)
+        return
 
     if labels_file.exists():
         import rasterio
@@ -307,7 +419,7 @@ def read_queens_local(data_dir: Path, limit: int):
                 return
     else:
         raise ValueError(
-            f"Queens loader needs {labels_file} or {masks_dir} with paired PNG masks"
+            f"Queens loader needs labelme JSON (labels/json), {labels_file}, or {masks_dir} with paired PNG masks"
         )
 
 
@@ -382,6 +494,8 @@ def read_kakuma_local(data_dir: Path, limit: int):
                 continue
             arr, crs, aff = read_rgb(p)
             m = np.asarray(Image.open(mask_path).convert("L"))
+            if arr.shape[:2] != m.shape[:2]:
+                raise ValueError(f"Kakuma shape mismatch: {p} vs {mask_path}")
             prov = dict(
                 source="kakuma",
                 image_path=str(p),
@@ -439,3 +553,72 @@ def read_kakuma_local(data_dir: Path, limit: int):
                 return
     else:
         raise ValueError(f"Kakuma loader needs {masks_dir} or {labels_file}")
+
+
+# PV4GER / 3D-PV-Locator (GEO-Bench copy m-pv4ger-seg, Zenodo 8277054)
+def read_pv4ger_local(source: Path, limit: int, fit: str = "crop"):
+    """Read PV4GER chips: 320x320 RGB + binary label at 10 cm, from data.zip or a folder of .hdf5 files.
+
+    The chips are smaller than the 256 px grid allows in a useful way, so each one is brought to 256x256:
+      fit="crop"    centre crop at native 10 cm (default; the 32 px border is dropped)
+      fit="resize"  area-average the whole chip to 256 px (12.5 cm; keeps all labels, changes the scale)
+    `limit` chips are taken evenly spaced over the name-sorted list (names are lon,lat, so this spreads them
+    over the region instead of taking one neighbourhood). The official split (default_partition.json, if it sits
+    next to the data) is recorded in the provenance as `split`.
+    """
+    try:
+        import h5py
+    except ImportError as exc:
+        raise ImportError("h5py is required to read PV4GER chips (pip install h5py)") from exc
+    if fit not in ("crop", "resize"):
+        raise ValueError("fit must be 'crop' or 'resize'")
+    source = Path(source)
+    if source.is_dir() and (source / "data.zip").exists():
+        source = source / "data.zip"
+    if source.is_dir():
+        names = sorted(q.name for q in source.glob("*.hdf5"))
+        opener = lambda n: h5py.File(source / n, "r")                      # noqa: E731
+        partition_dir = source.parent
+    elif source.suffix.lower() == ".zip":
+        zf = ZipFile(source)
+        names = sorted(n for n in zf.namelist() if n.endswith(".hdf5"))
+        opener = lambda n: h5py.File(io.BytesIO(zf.read(n)), "r")          # noqa: E731
+        partition_dir = source.parent
+    else:
+        raise ValueError("PV4GER source must be data.zip or a folder of .hdf5 chips")
+    if not names:
+        raise ValueError(f"No .hdf5 chips found in {source}")
+
+    split_of: dict[str, str] = {}
+    part_file = partition_dir / "default_partition.json"
+    if part_file.exists():
+        for k, v in json.loads(part_file.read_text(encoding="utf-8")).items():
+            for n in v:
+                split_of[Path(str(n)).name.replace(".hdf5", "")] = k
+
+    n_take = min(limit, len(names))
+    idx = sorted({int(round(i)) for i in np.linspace(0, len(names) - 1, n_take)})
+    for i in idx:
+        name = names[i]
+        with opener(name) as h:
+            rgb = np.stack([h["Red"][()], h["Green"][()], h["Blue"][()]], axis=-1)
+            mask = h["label"][()] > 0
+        if rgb.dtype != np.uint8:
+            raise ValueError(f"{name}: RGB bands are {rgb.dtype}; explicit scaling needed")
+        H, W = mask.shape
+        if fit == "crop":
+            y0, x0 = (H - 256) // 2, (W - 256) // 2
+            rgb, mask, gsd = rgb[y0:y0 + 256, x0:x0 + 256], mask[y0:y0 + 256, x0:x0 + 256], 10.0
+        else:
+            rgb = np.asarray(Image.fromarray(rgb).resize((256, 256), Image.BOX))
+            mask = np.asarray(Image.fromarray(mask.astype(np.uint8)).resize((256, 256), Image.NEAREST)) > 0
+            gsd = 10.0 * W / 256
+        stem = Path(name).name.replace(".hdf5", "")
+        lon, lat = (float(v) for v in stem.split(","))
+        prov = dict(
+            source="pv4ger", image_path=f"{source.name}!{name}", gsd_cm=gsd, fit=fit, split=split_of.get(stem),
+            chip_lon_lat=[lon, lat],
+            license="MIT (GEO-Bench copy); imagery openNRW, Datenlizenz Deutschland Zero 2.0 per portal listing (verify)",
+            url="https://zenodo.org/records/8277054", loader_issues=[],
+        )
+        yield "pv4ger", Path(name).name, np.ascontiguousarray(rgb), _mask_to_polygons(mask), prov, None, None
