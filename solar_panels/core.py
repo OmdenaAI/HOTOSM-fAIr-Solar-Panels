@@ -20,6 +20,8 @@ from PIL import Image, ImageDraw
 from shapely.geometry import Polygon, box, mapping
 from shapely import affinity
 
+from .geom import polygon_parts
+
 SIZE = 256
 
 
@@ -139,59 +141,51 @@ def chip_image(
             local = affinity.translate(intersection, xoff=-cx, yoff=-cy)
             if not local.is_valid:
                 local = local.buffer(0)
-            if local.is_empty or local.area <= 0:
+            parts = polygon_parts(local)
+            if not parts:
                 issues.append(f"{chip_name}: degenerate clipped polygon index {idx}")
                 continue
 
-            xmin, ymin, xmax, ymax = local.bounds
-            if xmax <= xmin or ymax <= ymin:
-                issues.append(f"{chip_name}: zero-area box index {idx}")
-                continue
-            if not (0 <= xmin and xmax <= size and 0 <= ymin and ymax <= size):
-                # Clip coordinates to chip bounds.
-                xmin = max(0, xmin)
-                ymin = max(0, ymin)
-                xmax = min(size, xmax)
-                ymax = min(size, ymax)
+            # A chip edge can cut one source object into several pieces; each piece becomes its own object.
+            for part in parts:
+                xmin, ymin, xmax, ymax = part.bounds
+                if xmax <= xmin or ymax <= ymin:
+                    issues.append(f"{chip_name}: zero-area box index {idx}")
+                    continue
+                xmin, ymin, xmax, ymax = max(0, xmin), max(0, ymin), min(size, xmax), min(size, ymax)
 
-            # YOLO detection label.
-            det_lines.append(_make_yolo_det(xmin, ymin, xmax, ymax, size))
+                # YOLO detection label.
+                det_lines.append(_make_yolo_det(xmin, ymin, xmax, ymax, size))
 
-            # YOLO segmentation label.
-            seg_line = _make_yolo_seg(local, size)
-            if seg_line:
-                seg_lines.append(seg_line)
+                # YOLO segmentation label (exterior ring only: the format cannot express holes).
+                seg_line = _make_yolo_seg(part, size)
+                if seg_line:
+                    seg_lines.append(seg_line)
 
-            # Semantic mask: rasterize.
-            try:
-                from PIL import ImageDraw as PilDraw
-                mask_img = Image.new("L", (size, size), 0)
-                m_draw = PilDraw.Draw(mask_img)
-                try:
-                    poly_px = [(x, y) for x, y in local.exterior.coords]
-                    m_draw.polygon(poly_px, fill=1)
-                except Exception:
-                    pass
-                sem_mask_layer = np.array(mask_img)
-                sem_mask[sem_mask_layer == 1] = 1
-            except Exception:
-                pass
+                # Semantic mask: fill the exterior, then clear the holes (e.g. Queens `notpv`) in this piece's own layer.
+                # NoData pixels (255) stay NoData even where a panel covers them.
+                layer = Image.new("L", (size, size), 0)
+                layer_draw = ImageDraw.Draw(layer)
+                layer_draw.polygon([(x, y) for x, y in part.exterior.coords], fill=1)
+                for ring in part.interiors:
+                    layer_draw.polygon([(x, y) for x, y in ring.coords], fill=0)
+                sem_mask[(np.array(layer) == 1) & (sem_mask != 255)] = 1
 
-            # QA overlay: draw detection box.
-            dr.rectangle((xmin, ymin, xmax, ymax), outline=(255, 40, 20), width=2)
+                # QA overlay: draw detection box.
+                dr.rectangle((xmin, ymin, xmax, ymax), outline=(255, 40, 20), width=2)
 
-            features.append({
-                "type": "Feature",
-                "geometry": mapping(local),
-                "properties": {
-                    "class_id": 0,
-                    "class_name": "solar_panel",
-                    "source_object_index": idx,
-                    "source_image": source,
-                    "clip_origin_px": [cx, cy],
-                    "pixel_coordinates": True,
-                },
-            })
+                features.append({
+                    "type": "Feature",
+                    "geometry": mapping(part),
+                    "properties": {
+                        "class_id": 0,
+                        "class_name": "solar_panel",
+                        "source_object_index": idx,
+                        "source_image": source,
+                        "clip_origin_px": [cx, cy],
+                        "pixel_coordinates": True,
+                    },
+                })
 
         # Write labels.
         (out / "labels" / f"{chip_name}.txt").write_text(

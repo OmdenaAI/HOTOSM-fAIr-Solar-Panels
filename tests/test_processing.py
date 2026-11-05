@@ -198,6 +198,37 @@ def test_jiang_mask_to_polygons_bounds(tmp_path):
 
 # Loaders: Bradbury (requires rasterio + real CRS)
 @requires_rasterio
+@requires_rasterio
+def test_kakuma_mismatched_mask_is_rejected(tmp_path):
+    """A Kakuma mask whose size differs from its image must raise, like the other paired-mask loaders."""
+    from solar_panels.loaders import read_kakuma_local
+
+    (tmp_path / "images").mkdir()
+    (tmp_path / "masks").mkdir()
+    Image.fromarray(np.zeros((300, 300, 3), dtype=np.uint8)).save(tmp_path / "images" / "a.tif")
+    mask = np.zeros((100, 100), dtype=np.uint8)
+    mask[10:40, 10:40] = 255
+    Image.fromarray(mask).save(tmp_path / "masks" / "a.png")
+
+    with pytest.raises(ValueError, match="shape mismatch"):
+        list(read_kakuma_local(tmp_path, limit=1))
+
+
+@requires_rasterio
+def test_kakuma_matching_mask_yields_polygons(tmp_path):
+    from solar_panels.loaders import read_kakuma_local
+
+    (tmp_path / "images").mkdir()
+    (tmp_path / "masks").mkdir()
+    Image.fromarray(np.zeros((300, 300, 3), dtype=np.uint8)).save(tmp_path / "images" / "a.tif")
+    mask = np.zeros((300, 300), dtype=np.uint8)
+    mask[10:40, 10:40] = 255
+    Image.fromarray(mask).save(tmp_path / "masks" / "a.png")
+
+    rows = list(read_kakuma_local(tmp_path, limit=1))
+    assert len(rows) == 1 and len(rows[0][3]) == 1
+
+
 def test_bradbury_geojson_reprojection(tmp_path):
     """Bradbury loader must reproject geographic polygons to pixel coordinates."""
     import rasterio
