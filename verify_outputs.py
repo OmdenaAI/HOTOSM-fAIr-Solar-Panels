@@ -23,6 +23,15 @@ def verify(run_dir: Path) -> int:
     report = json.loads(report_path.read_text())
     assert report["chip_size"] == 256, "Chip size must be 256"
 
+    # A run that failed (or stopped early without --allow-partial) must not verify as success.
+    status = report.get("status")  # absent in reports written before status was recorded
+    if status == "failed":
+        raise SystemExit(f"Run status is FAILED in {report_path}: nothing was produced; not verifying.")
+    if status == "partial" and not report.get("allow_partial"):
+        raise SystemExit(
+            f"Run status is PARTIAL in {report_path} and --allow-partial was not used; not verifying."
+        )
+
     total = 0
     for ds, summary in report["datasets"].items():
         ds_dir = run_dir / ds

@@ -18,11 +18,21 @@ Usage examples
 
 # Inspect available pairs without processing:
     python -m solar_panels inspect --jiang-pv01 data/raw/PV01.zip
+
+Exit codes for `prepare`
+    0  every requested dataset loaded without error (run status "ok"),
+       or some failed/stopped and --allow-partial was given (status "partial")
+    1  nothing was produced: every requested dataset failed (run status "failed")
+    2  some output was produced but a requested dataset failed or stopped early,
+       and --allow-partial was not given (run status "partial")
+The same statuses are written to report.json ("status" per run and per dataset).
 """
 from __future__ import annotations
 
 import argparse
 import json
+import sys
+import traceback
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -32,6 +42,7 @@ from .loaders import (
     read_bdappv_ign_local,
     read_jiang_local,
     read_kakuma_local,
+    read_pv4ger_local,
     read_queens_local,
 )
 
@@ -53,6 +64,7 @@ def _make_parser() -> argparse.ArgumentParser:
     ins.add_argument("--queens", type=Path)
     ins.add_argument("--bdappv-ign", type=Path)
     ins.add_argument("--kakuma", type=Path)
+    ins.add_argument("--pv4ger", type=Path)
 
     # prepare
     prep = sub.add_parser(
@@ -75,6 +87,11 @@ def _make_parser() -> argparse.ArgumentParser:
                       help="BDAPPV IGN directory (images/ + masks/); Google campaign excluded")
     prep.add_argument("--kakuma", type=Path,
                       help="KakumaAerial directory (conditional B dataset)")
+    prep.add_argument("--pv4ger", type=Path,
+                      help="PV4GER data.zip (GEO-Bench m-pv4ger-seg) or a folder of .hdf5 chips")
+    prep.add_argument("--pv4ger-fit", choices=["crop", "resize"], default="crop",
+                      help="How a 320 px PV4GER chip becomes 256 px. crop = centre crop at native 10 cm\n"
+                           "(keeps about 66%% of the label pixels); resize = whole chip area-averaged to 12.5 cm")
 
     # Auto-download mode
     prep.add_argument("--auto", action="store_true",
@@ -101,6 +118,10 @@ def _make_parser() -> argparse.ArgumentParser:
                       help="Min intersection area in pixels² (default: 4)")
     prep.add_argument("--keep-empty", action="store_true",
                       help="Emit chips with no foreground (hard negatives)")
+    prep.add_argument("--allow-partial", action="store_true",
+                      help="Exit 0 when some datasets fail or stop early but output was produced.\n"
+                           "The run is still marked \"partial\" in report.json. A run that\n"
+                           "produced nothing always exits non-zero.")
 
     return p
 
@@ -134,12 +155,54 @@ def _inspect(a: argparse.Namespace) -> None:
         if not v:
             continue
         v = Path(v)
-        imgs = sum(1 for p in v.rglob("*") if p.is_file() and p.suffix.lower() in {".tif", ".tiff", ".png", ".jpg"})
+        imgs = sum(1 for p in v.rglob("*") if p.is_file() and p.suffix.lower() in {".tif", ".tiff", ".jp2", ".png", ".jpg"})
         print(f"{label}: {imgs} files under {v}")
 
+    if getattr(a, "pv4ger", None):
+        v = Path(a.pv4ger)
+        if v.is_dir() and (v / "data.zip").exists():
+            v = v / "data.zip"
+        if v.suffix.lower() == ".zip":
+            with ZipFile(v) as z:
+                n = sum(1 for x in z.namelist() if x.endswith(".hdf5"))
+        else:
+            n = sum(1 for _ in v.glob("*.hdf5"))
+        print(f"PV4GER: {n} .hdf5 chips in {v}")
 
-def _prepare(a: argparse.Namespace) -> None:
-    """Run the preparation pipeline."""
+
+STATUS_OK, STATUS_PARTIAL, STATUS_FAILED = "ok", "partial", "failed"
+EXIT_OK, EXIT_FAILED, EXIT_PARTIAL = 0, 1, 2
+
+
+def _dataset_status(summary: dict) -> str:
+    """failed: no image was loaded; partial: stopped on an error after some images; else ok."""
+    if summary["images_loaded"] == 0:
+        return STATUS_FAILED
+    if summary.get("error"):
+        return STATUS_PARTIAL
+    return STATUS_OK
+
+
+def _run_status(datasets: dict) -> str:
+    """ok: all datasets ok; failed: none produced anything; partial: anything in between."""
+    statuses = {d["status"] for d in datasets.values()}
+    if not statuses or statuses == {STATUS_FAILED}:
+        return STATUS_FAILED
+    if statuses == {STATUS_OK}:
+        return STATUS_OK
+    return STATUS_PARTIAL
+
+
+def _exit_code(status: str, allow_partial: bool) -> int:
+    if status == STATUS_OK:
+        return EXIT_OK
+    if status == STATUS_PARTIAL:
+        return EXIT_OK if allow_partial else EXIT_PARTIAL
+    return EXIT_FAILED
+
+
+def _prepare(a: argparse.Namespace) -> int:
+    """Run the preparation pipeline and return the process exit code (see module docstring)."""
     if a.chip_size != 256:
         raise SystemExit("Error: --chip-size must be 256 for this sprint")
     if a.sample_images < 1 or a.max_chips_per_image < 1:
@@ -156,6 +219,8 @@ def _prepare(a: argparse.Namespace) -> None:
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "chip_size": 256,
         "label_formats": ["yolo_detection", "yolo_segmentation", "semantic_mask"],
+        "status": None,
+        "allow_partial": bool(getattr(a, "allow_partial", False)),
         "datasets": {},
         "issues": [],
     }
@@ -201,6 +266,8 @@ def _prepare(a: argparse.Namespace) -> None:
             jobs.append(("bdappv_ign", read_bdappv_ign_local(a.bdappv_ign, a.sample_images)))
         if getattr(a, "kakuma", None):
             jobs.append(("kakuma", read_kakuma_local(a.kakuma, a.sample_images)))
+        if getattr(a, "pv4ger", None):
+            jobs.append(("pv4ger", read_pv4ger_local(a.pv4ger, a.sample_images, fit=getattr(a, "pv4ger_fit", "crop"))))
 
     if not jobs:
         raise SystemExit(
@@ -234,17 +301,30 @@ def _prepare(a: argparse.Namespace) -> None:
                 summary["chips"] += res["chips"]
                 summary["objects"] += res["objects"]
                 summary["issues"] += [f"{name}: {v}" for v in res["issues"]]
+                summary["issues"] += [f"{name}: {v}" for v in (prov or {}).get("loader_issues", [])]
                 print(
                     f"  {dataset_key} [{idx}] {name}: "
                     f"{res['chips']} chips, {res['objects']} boxes"
                 )
         except Exception as exc:
-            summary["issues"].append(f"ERROR: {exc}")
+            summary["error"] = {
+                "type": type(exc).__name__,
+                "message": str(exc),
+                "traceback": traceback.format_exc(),
+            }
+            summary["issues"].append(f"ERROR ({type(exc).__name__}): {exc}")
 
         if summary["images_loaded"] == 0:
+            if not summary.get("error"):
+                summary["issues"].append(
+                    "No matching image/label pairs found. Check the dataset layout in the README."
+                )
+        elif summary["chips"] == 0:
             summary["issues"].append(
-                "No matching image/label pairs found. Check the dataset layout in the README."
+                "Images were loaded but no chips were produced "
+                "(no object reached --min-object-area; try --keep-empty)."
             )
+        summary["status"] = _dataset_status(summary)
         if dataset_key in ("pv01", "pv03"):
             summary["issues"].append(
                 "Jiang BMP names encode a center coordinate but are not a verified per-pixel "
@@ -258,17 +338,29 @@ def _prepare(a: argparse.Namespace) -> None:
             f"{summary['chips']} chips, {summary['objects']} boxes"
         )
 
+    report["status"] = _run_status(report["datasets"])
+
     # Write report.json
     report_path = a.output / "report.json"
     report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(f"\nReport: {report_path}")
 
     # Write annotation_issues.md
+    problems = []
+    for ds, s_ in report["datasets"].items():
+        if s_.get("error"):
+            problems.append(f"- `{ds}` ({s_['status']}): {s_['error']['type']}: {s_['error']['message']}")
+        elif s_["status"] != STATUS_OK:
+            problems.append(f"- `{ds}` ({s_['status']}): no images loaded")
     note = [
         "# Annotation issues and sample audit",
         "",
         f"Run: {report['timestamp_utc']}",
         "",
+        f"**Run status: {report['status'].upper()}**"
+        + (" (partial output accepted with --allow-partial)" if report["status"] == STATUS_PARTIAL and report["allow_partial"] else ""),
+        "",
+        *(["## Problems", "", *problems, ""] if problems else []),
         "## Label formats",
         "",
         "| Format | File | Specification |",
@@ -279,11 +371,11 @@ def _prepare(a: argparse.Namespace) -> None:
         "",
         "## Dataset summary",
         "",
-        "| Dataset | Images | Chips | Boxes |",
-        "|---|---:|---:|---:|",
+        "| Dataset | Status | Images | Chips | Boxes |",
+        "|---|---|---:|---:|---:|",
     ]
-    for ds, s in report["datasets"].items():
-        note.append(f"| {ds} | {s['images_loaded']} | {s['chips']} | {s['objects']} |")
+    for ds, s_ in report["datasets"].items():
+        note.append(f"| {ds} | {s_['status']} | {s_['images_loaded']} | {s_['chips']} | {s_['objects']} |")
     note += [
         "",
         "## Automated findings (requires manual overlay inspection)",
@@ -324,6 +416,17 @@ def _prepare(a: argparse.Namespace) -> None:
     # Build contact sheet if any chips were created.
     _make_contact_sheet(a.output, report)
 
+    code = _exit_code(report["status"], report["allow_partial"])
+    if report["status"] == STATUS_OK:
+        print("\nRun status: OK")
+    else:
+        for ds, s_ in report["datasets"].items():
+            if s_["status"] != STATUS_OK:
+                detail = s_["error"]["message"] if s_.get("error") else "no images loaded"
+                print(f"  {ds}: {s_['status'].upper()} ({detail})", file=sys.stderr)
+        print(f"\nRun status: {report['status'].upper()} (exit code {code}); see {report_path}", file=sys.stderr)
+    return code
+
 
 def _make_contact_sheet(out: Path, report: dict, cols: int = 4, row_height: int = 280) -> None:
     """Assemble a grid of overlay chips for quick visual QA."""
@@ -356,14 +459,16 @@ def _make_contact_sheet(out: Path, report: dict, cols: int = 4, row_height: int 
     print(f"Contact sheet: {contact_path}")
 
 
-def main(argv=None) -> None:
+def main(argv=None) -> int:
+    """Run a command and return its exit code (the caller decides whether to exit)."""
     p = _make_parser()
     a = p.parse_args(argv)
     if a.command == "inspect":
         _inspect(a)
     elif a.command == "prepare":
-        _prepare(a)
+        return _prepare(a)
+    return EXIT_OK
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
