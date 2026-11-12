@@ -1,7 +1,5 @@
 # Solar Panels: Combined-dataset pretraining (v2) and sample-efficiency test
 
-Status: done
-
 ## What is here
 | Path | Content |
 |---|---|
@@ -32,10 +30,3 @@ python scripts/make_freetown_subsets.py                             # needs data
 python scripts/run_combination_v2.py --dry-run
 python scripts/run_combination_v2.py --summarize
 ```
-
-## Acceptance check
-Scripts, summary table and recommendation committed: yes.
-
-## Open points
-* PV01 is 88% of the training boxes; the effect is untested.
-* The 10% and 25% fine-tunes stopped at epoch 11 with the best at epoch 1; a lower learning rate was not tried.
