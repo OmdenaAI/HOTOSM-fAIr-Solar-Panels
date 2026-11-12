@@ -1,0 +1,10 @@
+# Not yet installed in any environment. Create a NEW venv for modeling:
+#   python -m venv .venv
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124   # CUDA build for the RTX 3050; about 2.5 GB
+#   pip install -r requirements.txt
+ultralytics>=8.3
+pyyaml
+numpy
+pillow
+shapely
+pytest

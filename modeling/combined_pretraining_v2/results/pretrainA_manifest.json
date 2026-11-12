@@ -1,0 +1,47 @@
+{
+  "kakuma_merge_m": 0.5,
+  "neg_per_pos": 1.0,
+  "val_fraction": 0.15,
+  "seed": 0,
+  "sources": {
+    "kakuma": {
+      "train_images_boxes": [
+        935,
+        498
+      ],
+      "val_images_boxes": [
+        269,
+        180
+      ],
+      "gsd_m": 0.04970673029128144,
+      "groups": 74,
+      "val_groups": 11
+    },
+    "pv01": {
+      "train_images_boxes": [
+        564,
+        4580
+      ],
+      "val_images_boxes": [
+        69,
+        551
+      ],
+      "gsd_m": 0.1,
+      "groups": 11,
+      "val_groups": 2
+    },
+    "queens": {
+      "train_images_boxes": [
+        73,
+        131
+      ],
+      "val_images_boxes": [
+        11,
+        16
+      ],
+      "gsd_m": 0.1524,
+      "groups": 23,
+      "val_groups": 3
+    }
+  }
+}
