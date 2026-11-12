@@ -1,0 +1,28 @@
+# Initialisation ablation: does starting from solar-trained weights beat starting from COCO weights?
+#
+# Everything except the starting weights is identical between the two YOLO26-L arms: same architecture
+# (26 M parameters), same data (data/yolo_freetown, spatial splits), same recipe (configs/yolo11s_baseline.yaml
+# train_base), same three seeds. So any gap comes from the initialisation alone.
+# The third arm is the team's planned baseline (YOLO11s, COCO) so we also see how much the bigger model matters.
+
+data: data/yolo_freetown/dataset.yaml
+data_dir: data/yolo_freetown
+imgsz: 320                       # tiles are 256 px; 640 (the baseline config) did not fit a 6 GB GPU for YOLO26-L (11 GB, 17 s/step)
+seeds: [0, 1, 2]                # protocol rule 6: three seeds, differences inside the seed range are ties
+
+# Applied on top of train_base for every arm. Starting points; the smoke run in the README measures time per epoch.
+train:
+  epochs: 40                     # choice: fewer than the 100 in train_base so 9 runs fit; early stopping (patience) usually ends sooner
+  patience: 10
+  workers: 4
+
+arms:
+  coco_yolo26l:                  # control: same architecture, COCO weights
+    weights: weights/yolo26l.pt  # Ultralytics release v8.4.0
+    batch: 8                     # YOLO26-L on the 6 GB RTX 3050; lower to 4 if CUDA runs out of memory
+  eadx_yolo26l:                  # candidate: same architecture, already fine-tuned on solar panels in IGN imagery
+    weights: external_weights/eadx_ign/yolo26l_solar_panel-s4.pt   # HF eadx/solar-panels-IGN-bdortho, MIT
+    batch: 8
+  coco_yolo11s:                  # the planned baseline (Solar plan: YOLO11s primary)
+    weights: yolo11s.pt
+    batch: 16
