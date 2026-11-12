@@ -1,0 +1,7 @@
+Weights the scripts expect under zero_shot/weights/ (not copied; put them there before running)
+
+weights/eadx_ign/yolo26l_solar_panel-s4.pt              53 MB   YOLO26-L fine-tuned on IGN BD ORTHO (0.2 m), Hugging Face eadx/solar-panels-IGN-bdortho, MIT licence
+weights/zenodo_obb/YOLO11nOBB_PanelDetection_best.pt     5.9 MB   YOLO11n oriented-box panel detector, Zenodo (with its args.yaml)
+weights/finetuned/abl_eadx_yolo26l_s0_best.pt            the three Freetown fine-tuned arms of finetune_start (YOLO26-L from eadx, YOLO26-L from COCO,
+weights/finetuned/abl_coco_yolo26l_s0_best.pt            YOLO11s from COCO); the YOLO11s one is the base model checkpoint of the initialisation ablation,
+weights/finetuned/abl_coco_yolo11s_s0_best.pt            the YOLO26-L ones are rebuilt with finetune_start/scripts/run_init_ablation.py

@@ -1,0 +1,105 @@
+{
+  "dataset": "hotosm/fAIr-guru-td-solar",
+  "splits": {
+    "train": {
+      "rows_total": 164099,
+      "rows_sampled": 2500,
+      "positive_share": 0.0124,
+      "feature_types": {
+        "generator:source": 2500
+      },
+      "class_counts": {
+        "{\"solar\": 1}": 17,
+        "{\"solar\": 2}": 8,
+        "{\"solar\": 3}": 3,
+        "{\"solar\": 9}": 1,
+        "{\"solar\": 5}": 1,
+        "{\"solar\": 4}": 1
+      },
+      "features_per_positive_tile": 1.94,
+      "tile_x_range": [
+        971276,
+        972066
+      ],
+      "tile_y_range": [
+        998908,
+        999476
+      ],
+      "projects": {
+        "50661": 2500
+      },
+      "zooms": {
+        "21": 2500
+      },
+      "imagery_urls": [
+        "https://tiles.openaerialmap.org/690585b76415e43597ffd7ea/0/690585b76415e43597ffd7eb/{z}/{x}/{y}"
+      ]
+    },
+    "validation": {
+      "rows_total": 18599,
+      "rows_sampled": 2500,
+      "positive_share": 0.0112,
+      "feature_types": {
+        "generator:source": 2500
+      },
+      "class_counts": {
+        "{\"solar\": 1}": 16,
+        "{\"solar\": 2}": 10,
+        "{\"solar\": 3}": 2
+      },
+      "features_per_positive_tile": 1.5,
+      "tile_x_range": [
+        971814,
+        971940
+      ],
+      "tile_y_range": [
+        999266,
+        999459
+      ],
+      "projects": {
+        "50661": 2500
+      },
+      "zooms": {
+        "21": 2500
+      },
+      "imagery_urls": [
+        "https://tiles.openaerialmap.org/690585b76415e43597ffd7ea/0/690585b76415e43597ffd7eb/{z}/{x}/{y}"
+      ],
+      "share_with_sampled_train_tile_within_1": 0.0004
+    },
+    "test": {
+      "rows_total": 13938,
+      "rows_sampled": 2500,
+      "positive_share": 0.0256,
+      "feature_types": {
+        "generator:source": 2500
+      },
+      "class_counts": {
+        "{\"solar\": 1}": 33,
+        "{\"solar\": 2}": 16,
+        "{\"solar\": 3}": 7,
+        "{\"solar\": 4}": 6,
+        "{\"solar\": 5}": 2
+      },
+      "features_per_positive_tile": 1.88,
+      "tile_x_range": [
+        971140,
+        971308
+      ],
+      "tile_y_range": [
+        998881,
+        999053
+      ],
+      "projects": {
+        "50661": 2500
+      },
+      "zooms": {
+        "21": 2500
+      },
+      "imagery_urls": [
+        "https://tiles.openaerialmap.org/690585b76415e43597ffd7ea/0/690585b76415e43597ffd7eb/{z}/{x}/{y}"
+      ],
+      "share_with_sampled_train_tile_within_1": 0.0008
+    }
+  }
+}
