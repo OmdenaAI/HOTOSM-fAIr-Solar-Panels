@@ -1,0 +1,104 @@
+{
+  "weights": "runs\\kakuma_gradual_s2_p3\\weights\\best.pt",
+  "data": "data\\kakuma_adapt\\s2",
+  "imgsz": 320,
+  "imgsz_source": "checkpoint",
+  "train_imgsz": 320,
+  "splits": {
+    "val": {
+      "images": 33,
+      "label_files": 33,
+      "images_without_label": 0,
+      "positive_tiles": 16,
+      "boxes": 16,
+      "manifest_checked": [
+        "boxes",
+        "images",
+        "positive_tiles"
+      ]
+    },
+    "test": {
+      "images": 70,
+      "label_files": 70,
+      "images_without_label": 0,
+      "positive_tiles": 36,
+      "boxes": 39,
+      "manifest_checked": [
+        "boxes",
+        "images",
+        "positive_tiles"
+      ]
+    }
+  },
+  "conf_chosen_on_val": 0.25,
+  "val": {
+    "n_tiles": 33,
+    "n_positive_tiles": 16,
+    "n_gt": 16,
+    "ap50": 0.9243421052631579,
+    "at_conf": {
+      "conf": 0.25,
+      "tp": 14,
+      "fp": 0.0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333333333333333
+    },
+    "neg_scale": 1.0,
+    "recall_by_size": {
+      "<16px": {
+        "n": 3,
+        "recall": 1.0
+      },
+      "16-32px": {
+        "n": 9,
+        "recall": 0.7777777777777778
+      },
+      ">32px": {
+        "n": 4,
+        "recall": 1.0
+      }
+    },
+    "negatives": {
+      "fp": 0,
+      "area_km2": 0.0027519569100800004,
+      "fp_per_km2": 0.0
+    }
+  },
+  "test": {
+    "n_tiles": 70,
+    "n_positive_tiles": 36,
+    "n_gt": 39,
+    "ap50": 0.907102328668455,
+    "at_conf": {
+      "conf": 0.25,
+      "tp": 34,
+      "fp": 4.0,
+      "fn": 5,
+      "precision": 0.8947368421052632,
+      "recall": 0.8717948717948718,
+      "f1": 0.8831168831168831
+    },
+    "neg_scale": 1.0,
+    "recall_by_size": {
+      "<16px": {
+        "n": 10,
+        "recall": 0.9
+      },
+      "16-32px": {
+        "n": 22,
+        "recall": 0.8181818181818182
+      },
+      ">32px": {
+        "n": 7,
+        "recall": 1.0
+      }
+    },
+    "negatives": {
+      "fp": 0,
+      "area_km2": 0.005503913820160001,
+      "fp_per_km2": 0.0
+    }
+  }
+}

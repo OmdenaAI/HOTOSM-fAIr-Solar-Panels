@@ -1,0 +1,104 @@
+{
+  "weights": "runs\\kakuma_gradual_s0_p3\\weights\\best.pt",
+  "data": "data\\kakuma_adapt\\s0",
+  "imgsz": 320,
+  "imgsz_source": "checkpoint",
+  "train_imgsz": 320,
+  "splits": {
+    "val": {
+      "images": 45,
+      "label_files": 45,
+      "images_without_label": 0,
+      "positive_tiles": 16,
+      "boxes": 18,
+      "manifest_checked": [
+        "boxes",
+        "images",
+        "positive_tiles"
+      ]
+    },
+    "test": {
+      "images": 66,
+      "label_files": 66,
+      "images_without_label": 0,
+      "positive_tiles": 35,
+      "boxes": 40,
+      "manifest_checked": [
+        "boxes",
+        "images",
+        "positive_tiles"
+      ]
+    }
+  },
+  "conf_chosen_on_val": 0.5,
+  "val": {
+    "n_tiles": 45,
+    "n_positive_tiles": 16,
+    "n_gt": 18,
+    "ap50": 0.9766081871345031,
+    "at_conf": {
+      "conf": 0.5,
+      "tp": 18,
+      "fp": 1.0,
+      "fn": 0,
+      "precision": 0.9473684210526315,
+      "recall": 1.0,
+      "f1": 0.972972972972973
+    },
+    "neg_scale": 1.0,
+    "recall_by_size": {
+      "<16px": {
+        "n": 5,
+        "recall": 1.0
+      },
+      "16-32px": {
+        "n": 9,
+        "recall": 1.0
+      },
+      ">32px": {
+        "n": 4,
+        "recall": 1.0
+      }
+    },
+    "negatives": {
+      "fp": 0,
+      "area_km2": 0.004694514728960001,
+      "fp_per_km2": 0.0
+    }
+  },
+  "test": {
+    "n_tiles": 66,
+    "n_positive_tiles": 35,
+    "n_gt": 40,
+    "ap50": 0.9393702205017069,
+    "at_conf": {
+      "conf": 0.5,
+      "tp": 36,
+      "fp": 4.0,
+      "fn": 4,
+      "precision": 0.9,
+      "recall": 0.9,
+      "f1": 0.9
+    },
+    "neg_scale": 1.0,
+    "recall_by_size": {
+      "<16px": {
+        "n": 22,
+        "recall": 0.9545454545454546
+      },
+      "16-32px": {
+        "n": 2,
+        "recall": 0.5
+      },
+      ">32px": {
+        "n": 16,
+        "recall": 0.875
+      }
+    },
+    "negatives": {
+      "fp": 1,
+      "area_km2": 0.005018274365440001,
+      "fp_per_km2": 199.2716872729856
+    }
+  }
+}

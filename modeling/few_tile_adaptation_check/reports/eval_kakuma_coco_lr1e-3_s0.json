@@ -1,0 +1,104 @@
+{
+  "weights": "runs\\kakuma_coco_lr1e-3_s0\\weights\\best.pt",
+  "data": "data\\kakuma_adapt\\s0",
+  "imgsz": 320,
+  "imgsz_source": "checkpoint",
+  "train_imgsz": 320,
+  "splits": {
+    "val": {
+      "images": 45,
+      "label_files": 45,
+      "images_without_label": 0,
+      "positive_tiles": 16,
+      "boxes": 18,
+      "manifest_checked": [
+        "boxes",
+        "images",
+        "positive_tiles"
+      ]
+    },
+    "test": {
+      "images": 66,
+      "label_files": 66,
+      "images_without_label": 0,
+      "positive_tiles": 35,
+      "boxes": 40,
+      "manifest_checked": [
+        "boxes",
+        "images",
+        "positive_tiles"
+      ]
+    }
+  },
+  "conf_chosen_on_val": 0.7,
+  "val": {
+    "n_tiles": 45,
+    "n_positive_tiles": 16,
+    "n_gt": 18,
+    "ap50": 0.32495771652581945,
+    "at_conf": {
+      "conf": 0.7,
+      "tp": 12,
+      "fp": 24.0,
+      "fn": 6,
+      "precision": 0.3333333333333333,
+      "recall": 0.6666666666666666,
+      "f1": 0.4444444444444444
+    },
+    "neg_scale": 1.0,
+    "recall_by_size": {
+      "<16px": {
+        "n": 5,
+        "recall": 0.8
+      },
+      "16-32px": {
+        "n": 9,
+        "recall": 0.8888888888888888
+      },
+      ">32px": {
+        "n": 4,
+        "recall": 0.0
+      }
+    },
+    "negatives": {
+      "fp": 16,
+      "area_km2": 0.004694514728960001,
+      "fp_per_km2": 3408.2329961172704
+    }
+  },
+  "test": {
+    "n_tiles": 66,
+    "n_positive_tiles": 35,
+    "n_gt": 40,
+    "ap50": 0.28789855858562025,
+    "at_conf": {
+      "conf": 0.7,
+      "tp": 27,
+      "fp": 62.0,
+      "fn": 13,
+      "precision": 0.30337078651685395,
+      "recall": 0.675,
+      "f1": 0.41860465116279066
+    },
+    "neg_scale": 1.0,
+    "recall_by_size": {
+      "<16px": {
+        "n": 22,
+        "recall": 0.9545454545454546
+      },
+      "16-32px": {
+        "n": 2,
+        "recall": 0.5
+      },
+      ">32px": {
+        "n": 16,
+        "recall": 0.3125
+      }
+    },
+    "negatives": {
+      "fp": 19,
+      "area_km2": 0.005018274365440001,
+      "fp_per_km2": 3786.162058186726
+    }
+  }
+}

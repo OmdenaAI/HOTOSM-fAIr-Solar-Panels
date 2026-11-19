@@ -1,0 +1,104 @@
+{
+  "weights": "runs\\kakuma_gradual_s1_p3\\weights\\best.pt",
+  "data": "data\\kakuma_adapt\\s1",
+  "imgsz": 320,
+  "imgsz_source": "checkpoint",
+  "train_imgsz": 320,
+  "splits": {
+    "val": {
+      "images": 64,
+      "label_files": 64,
+      "images_without_label": 0,
+      "positive_tiles": 46,
+      "boxes": 49,
+      "manifest_checked": [
+        "boxes",
+        "images",
+        "positive_tiles"
+      ]
+    },
+    "test": {
+      "images": 53,
+      "label_files": 53,
+      "images_without_label": 0,
+      "positive_tiles": 34,
+      "boxes": 35,
+      "manifest_checked": [
+        "boxes",
+        "images",
+        "positive_tiles"
+      ]
+    }
+  },
+  "conf_chosen_on_val": 0.5,
+  "val": {
+    "n_tiles": 64,
+    "n_positive_tiles": 46,
+    "n_gt": 49,
+    "ap50": 0.9786506311987135,
+    "at_conf": {
+      "conf": 0.5,
+      "tp": 47,
+      "fp": 4.0,
+      "fn": 2,
+      "precision": 0.9215686274509803,
+      "recall": 0.9591836734693877,
+      "f1": 0.9400000000000001
+    },
+    "neg_scale": 1.0,
+    "recall_by_size": {
+      "<16px": {
+        "n": 23,
+        "recall": 1.0
+      },
+      "16-32px": {
+        "n": 13,
+        "recall": 0.8461538461538461
+      },
+      ">32px": {
+        "n": 13,
+        "recall": 1.0
+      }
+    },
+    "negatives": {
+      "fp": 1,
+      "area_km2": 0.0029138367283200006,
+      "fp_per_km2": 343.1901280812529
+    }
+  },
+  "test": {
+    "n_tiles": 53,
+    "n_positive_tiles": 34,
+    "n_gt": 35,
+    "ap50": 0.9021867838044308,
+    "at_conf": {
+      "conf": 0.5,
+      "tp": 29,
+      "fp": 2.0,
+      "fn": 6,
+      "precision": 0.9354838709677419,
+      "recall": 0.8285714285714286,
+      "f1": 0.8787878787878788
+    },
+    "neg_scale": 1.0,
+    "recall_by_size": {
+      "<16px": {
+        "n": 13,
+        "recall": 0.8461538461538461
+      },
+      "16-32px": {
+        "n": 18,
+        "recall": 0.7777777777777778
+      },
+      ">32px": {
+        "n": 4,
+        "recall": 1.0
+      }
+    },
+    "negatives": {
+      "fp": 0,
+      "area_km2": 0.0030757165465600004,
+      "fp_per_km2": 0.0
+    }
+  }
+}
