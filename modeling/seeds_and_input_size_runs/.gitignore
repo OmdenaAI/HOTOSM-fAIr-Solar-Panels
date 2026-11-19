@@ -1,0 +1,13 @@
+# data and training artefacts stay local; result files, figures and the small checkpoints in weights/ are committed
+data/
+runs/*/weights/
+runs/*.log
+*.cache
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+external_weights/
+yolo11s.pt
+yolo26*.pt
