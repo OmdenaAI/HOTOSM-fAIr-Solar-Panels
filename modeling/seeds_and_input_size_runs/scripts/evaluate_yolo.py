@@ -15,6 +15,8 @@ Rules the script enforces:
     `--imgsz` overrides it. The effective size and where it came from are written to the report.
   * The confidence threshold is chosen on the validation split at native zoom (shift 0) and then
     applied unchanged to the test split and to every degraded zoom. It is never tuned on test.
+  * Validation is scored at every zoom as well, so model and input-size choices can be made on
+    validation; the test numbers are reported once for the chosen configuration.
   * Each zoom shift s downsamples the 256 px tile by 2**s (z21 -> z20/z19/z18) and resizes it back,
     so the model sees the blur and lost detail of the coarser zoom at the same input size.
   * Empty tiles are a sample of the real ones; precision is re-weighted with manifest `neg_scale`.
@@ -152,14 +154,19 @@ def run(a) -> None:
     chosen = best_f1_conf(val0, val["gts"], ev["conf_grid"], ev["iou"], val["scale"])
     conf = chosen["conf"]
     report = dict(weights=str(a.weights), data=str(a.data_dir), imgsz=imgsz, imgsz_source=imgsz_source, train_imgsz=trained_at,
-                  missing_labels=a.missing_labels, splits=counts, conf_chosen_on_val=conf, val_at_native=chosen, test={})
+                  missing_labels=a.missing_labels, splits=counts, conf_chosen_on_val=conf, val_at_native=chosen, val={}, test={})
+    for shift in ev["zoom_shifts"]:
+        z = f"z{21 - shift}"
+        preds = val0 if shift == 0 else predict(model, a.data_dir / "images" / "val", list(val["gts"]), shift, imgsz, ev["nms_iou"], val["paths"])
+        report["val"][z] = evaluate(preds, val["gts"], conf, tile_ground_m, ev["iou"], val["scale"])
     test = sets["test"]
     for shift in ev["zoom_shifts"]:
         z = f"z{21 - shift}"
         preds = predict(model, a.data_dir / "images" / "test", list(test["gts"]), shift, imgsz, ev["nms_iou"], test["paths"])
         report["test"][z] = evaluate(preds, test["gts"], conf, tile_ground_m, ev["iou"], test["scale"])
-        r = report["test"][z]
-        print(f"{z}: AP50 {r['ap50']:.3f}  P {r['at_conf']['precision']:.3f}  R {r['at_conf']['recall']:.3f}  F1 {r['at_conf']['f1']:.3f}")
+        r, v = report["test"][z], report["val"][z]
+        print(f"{z}: val AP50 {v['ap50']:.3f} F1 {v['at_conf']['f1']:.3f} | test AP50 {r['ap50']:.3f}  P {r['at_conf']['precision']:.3f}  "
+              f"R {r['at_conf']['recall']:.3f}  F1 {r['at_conf']['f1']:.3f}")
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(report, indent=2), encoding="utf-8")
 

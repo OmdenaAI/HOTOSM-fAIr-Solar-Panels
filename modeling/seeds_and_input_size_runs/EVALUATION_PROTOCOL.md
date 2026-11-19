@@ -34,6 +34,7 @@ Built from Kshitij Sharma's comments in the 7 Oct biweekly meeting (`Materials/H
 6. **Seeds.** Three seeds per configuration. Differences inside the seed range are ties.
 7. **Label conversion.** Float pixel bounds; boxes thinner than 3 px dropped (`--min-side`); both are recorded in `manifest.json`.
 8. **No smoke-run numbers.** `data/yolo_samples` is split by tile index for plumbing tests only.
+9. **Selection on validation.** Model, recipe and input-size choices are made on the validation block of each report (`val`, scored at every zoom like test). The test block is reported once per run, after the choice.
 
 ## 3b. IoU is fragile for small boxes (Abdelrahman, 20 Oct)
 

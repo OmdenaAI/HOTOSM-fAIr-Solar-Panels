@@ -1,6 +1,36 @@
 {
   "weights": "runs\\yolo11s_s2_320\\weights\\best.pt",
   "data": "data\\yolo_freetown",
+  "imgsz": 320,
+  "imgsz_source": "checkpoint",
+  "train_imgsz": 320,
+  "missing_labels": "error",
+  "splits": {
+    "val": {
+      "images": 935,
+      "label_files": 935,
+      "images_without_label": 0,
+      "positive_tiles": 141,
+      "boxes": 220,
+      "manifest_checked": [
+        "boxes",
+        "images",
+        "positive_tiles"
+      ]
+    },
+    "test": {
+      "images": 960,
+      "label_files": 960,
+      "images_without_label": 0,
+      "positive_tiles": 383,
+      "boxes": 657,
+      "manifest_checked": [
+        "boxes",
+        "images",
+        "positive_tiles"
+      ]
+    }
+  },
   "conf_chosen_on_val": 0.5,
   "val_at_native": {
     "conf": 0.5,
@@ -10,6 +40,148 @@
     "precision": 0.6944308601161949,
     "recall": 0.6454545454545455,
     "f1": 0.6690475966114153
+  },
+  "val": {
+    "z21": {
+      "n_tiles": 935,
+      "n_positive_tiles": 141,
+      "n_gt": 220,
+      "ap50": 0.7696826106822344,
+      "at_conf": {
+        "conf": 0.5,
+        "tp": 142,
+        "fp": 62.484,
+        "fn": 78,
+        "precision": 0.6944308601161949,
+        "recall": 0.6454545454545455,
+        "f1": 0.6690475966114153
+      },
+      "neg_scale": 23.242,
+      "recall_by_size": {
+        "<16px": {
+          "n": 37,
+          "recall": 0.08108108108108109
+        },
+        "16-32px": {
+          "n": 77,
+          "recall": 0.6363636363636364
+        },
+        ">32px": {
+          "n": 106,
+          "recall": 0.8490566037735849
+        }
+      },
+      "negatives": {
+        "fp": 2,
+        "area_km2": 0.28362473999999993,
+        "fp_per_km2": 7.0515710300871515
+      }
+    },
+    "z20": {
+      "n_tiles": 935,
+      "n_positive_tiles": 141,
+      "n_gt": 220,
+      "ap50": 0.7705011680958792,
+      "at_conf": {
+        "conf": 0.5,
+        "tp": 122,
+        "fp": 56.484,
+        "fn": 98,
+        "precision": 0.6835346585688352,
+        "recall": 0.5545454545454546,
+        "f1": 0.6123206954357013
+      },
+      "neg_scale": 23.242,
+      "recall_by_size": {
+        "<16px": {
+          "n": 37,
+          "recall": 0.05405405405405406
+        },
+        "16-32px": {
+          "n": 77,
+          "recall": 0.4805194805194805
+        },
+        ">32px": {
+          "n": 106,
+          "recall": 0.7830188679245284
+        }
+      },
+      "negatives": {
+        "fp": 2,
+        "area_km2": 0.28362473999999993,
+        "fp_per_km2": 7.0515710300871515
+      }
+    },
+    "z19": {
+      "n_tiles": 935,
+      "n_positive_tiles": 141,
+      "n_gt": 220,
+      "ap50": 0.5511778656534683,
+      "at_conf": {
+        "conf": 0.5,
+        "tp": 37,
+        "fp": 2.0,
+        "fn": 183,
+        "precision": 0.9487179487179487,
+        "recall": 0.16818181818181818,
+        "f1": 0.2857142857142857
+      },
+      "neg_scale": 23.242,
+      "recall_by_size": {
+        "<16px": {
+          "n": 37,
+          "recall": 0.0
+        },
+        "16-32px": {
+          "n": 77,
+          "recall": 0.05194805194805195
+        },
+        ">32px": {
+          "n": 106,
+          "recall": 0.3113207547169811
+        }
+      },
+      "negatives": {
+        "fp": 0,
+        "area_km2": 0.28362473999999993,
+        "fp_per_km2": 0.0
+      }
+    },
+    "z18": {
+      "n_tiles": 935,
+      "n_positive_tiles": 141,
+      "n_gt": 220,
+      "ap50": 0.2672339874955288,
+      "at_conf": {
+        "conf": 0.5,
+        "tp": 1,
+        "fp": 0.0,
+        "fn": 219,
+        "precision": 1.0,
+        "recall": 0.004545454545454545,
+        "f1": 0.009049773755656108
+      },
+      "neg_scale": 23.242,
+      "recall_by_size": {
+        "<16px": {
+          "n": 37,
+          "recall": 0.0
+        },
+        "16-32px": {
+          "n": 77,
+          "recall": 0.0
+        },
+        ">32px": {
+          "n": 106,
+          "recall": 0.009433962264150943
+        }
+      },
+      "negatives": {
+        "fp": 0,
+        "area_km2": 0.28362473999999993,
+        "fp_per_km2": 0.0
+      }
+    }
   },
   "test": {
     "z21": {
