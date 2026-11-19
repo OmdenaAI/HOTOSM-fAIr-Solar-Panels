@@ -11,6 +11,8 @@ Rules the script enforces:
     negative tile. An image without a label file stops the run unless `--missing-labels negative` is given,
     a label file without an image always stops it, and the tile and box counts are checked against
     `manifest.json`, so a half-staged dataset cannot produce a report.
+  * The inference size is the size the checkpoint was trained at (read from the checkpoint) unless
+    `--imgsz` overrides it. The effective size and where it came from are written to the report.
   * The confidence threshold is chosen on the validation split at native zoom (shift 0) and then
     applied unchanged to the test split and to every degraded zoom. It is never tuned on test.
   * Each zoom shift s downsamples the 256 px tile by 2**s (z21 -> z20/z19/z18) and resizes it back,
@@ -83,6 +85,25 @@ def read_split(data_dir: Path, split: str, manifest: dict | None = None, missing
     return gts, images, counts
 
 
+def checkpoint_imgsz(model) -> int | None:
+    """Training input size stored in an Ultralytics checkpoint, or None when it carries none."""
+    ckpt = getattr(model, "ckpt", None) or {}
+    size = (ckpt.get("train_args") or {}).get("imgsz")
+    if isinstance(size, (list, tuple)):
+        size = max(size)
+    return int(size) if size else None
+
+
+def resolve_imgsz(requested: int | None, trained: int | None) -> tuple[int, str]:
+    if requested:
+        if trained and trained != requested:
+            print(f"warning: scoring at {requested} px although the checkpoint was trained at {trained} px", file=sys.stderr)
+        return requested, "cli"
+    if trained:
+        return trained, "checkpoint"
+    raise SystemExit("--imgsz is required: the checkpoint does not record the size it was trained at")
+
+
 def degrade(img, shift: int):
     from PIL import Image
 
@@ -116,7 +137,9 @@ def run(a) -> None:
     manifest = json.loads((a.data_dir / "manifest.json").read_text(encoding="utf-8"))
     tile_ground_m = manifest["tile_ground_m"]
     model = YOLO(str(a.weights))
-    imgsz = a.imgsz or cfg["model"]["imgsz"]
+    trained_at = checkpoint_imgsz(model)
+    imgsz, imgsz_source = resolve_imgsz(a.imgsz, trained_at)
+    print(f"input size {imgsz} px ({imgsz_source}; checkpoint trained at {trained_at or 'unknown'})")
 
     sets, counts = {}, {}
     for split in ("val", "test"):
@@ -128,8 +151,8 @@ def run(a) -> None:
     val0 = predict(model, a.data_dir / "images" / "val", list(val["gts"]), 0, imgsz, ev["nms_iou"], val["paths"])
     chosen = best_f1_conf(val0, val["gts"], ev["conf_grid"], ev["iou"], val["scale"])
     conf = chosen["conf"]
-    report = dict(weights=str(a.weights), data=str(a.data_dir), missing_labels=a.missing_labels, splits=counts,
-                  conf_chosen_on_val=conf, val_at_native=chosen, test={})
+    report = dict(weights=str(a.weights), data=str(a.data_dir), imgsz=imgsz, imgsz_source=imgsz_source, train_imgsz=trained_at,
+                  missing_labels=a.missing_labels, splits=counts, conf_chosen_on_val=conf, val_at_native=chosen, test={})
     test = sets["test"]
     for shift in ev["zoom_shifts"]:
         z = f"z{21 - shift}"
@@ -152,7 +175,8 @@ def main() -> None:
     ap.add_argument("--weights", type=Path)
     ap.add_argument("--data-dir", type=Path)
     ap.add_argument("--out", type=Path, default=ROOT / "reports" / "eval.json")
-    ap.add_argument("--imgsz", type=int, default=None, help="inference size; use the size the model was trained at (default from the config, 640)")
+    ap.add_argument("--imgsz", type=int, default=None,
+                    help="inference size; defaults to the training size stored in the checkpoint and is required when the checkpoint has none")
     ap.add_argument("--missing-labels", choices=("error", "negative"), default="error",
                     help="what to do with an image that has no label file: stop (default) or score it as a negative tile")
     ap.add_argument("--compare", nargs=2, metavar=("BEFORE_JSON", "AFTER_JSON"))

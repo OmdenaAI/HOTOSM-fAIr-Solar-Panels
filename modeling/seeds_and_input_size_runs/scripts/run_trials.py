@@ -41,7 +41,7 @@ def steps(plan, dry: bool) -> None:
                          "--name", name, "--imgsz", str(imgsz), "--set", "epochs=40", f"batch={batch}", "patience=10", f"seed={seed}", "workers=4"])
         if not report(name).exists():
             cmds.append([sys.executable, "scripts/evaluate_yolo.py", "--weights", f"runs/{name}/weights/best.pt", "--data-dir", DATA,
-                         "--imgsz", str(imgsz), "--out", str(report(name))])
+                         "--out", str(report(name))])
         for cmd in cmds:
             print(" ".join(cmd), flush=True)
             if not dry:
