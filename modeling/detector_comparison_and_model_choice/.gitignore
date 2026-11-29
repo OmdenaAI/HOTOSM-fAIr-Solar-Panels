@@ -1,0 +1,19 @@
+# Data, checkpoints, saved predictions and training logs stay local; the README names the shared folder that holds
+# the checkpoints and the prediction files. Evaluation reports, run metadata and small weights are committed.
+data/
+runs/*/*.pth
+runs/*/*.ckpt
+runs/*.log
+*.log
+reports/preds_*.json
+weights/*.pth
+weights/*.pt
+deim/DEIM/
+deim/weights/
+deim/runs/*/*.pth
+deim/smoke/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
