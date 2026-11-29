@@ -10,13 +10,14 @@ Nothing is trained here. The staged YOLO Freetown split is converted to the COCO
 | `scripts/convert_yolo_to_coco.py` | Rewrites the staged YOLO Freetown split into `data/coco_freetown/{train,valid,test}` with one `_annotations.coco.json` each (one category, empty tiles kept as images without annotations, manifest copied and checked) |
 | `scripts/evaluate_rfdetr.py` | Scores an RF-DETR checkpoint under the protocol; `--shape` sets the inference size, `--antialias` the resize, `--save-preds` keeps every prediction down to confidence 0.001; reports `ap50` and `ap50_weighted` |
 | `scripts/validation_by_zoom.py` | Adds the validation-at-every-zoom block (`val`) and the split-count check (`splits`) to an older report, reusing its confidence and inference size |
-| `scripts/predict_yolo.py` | Saves YOLO11s predictions in the same layout (validation at zoom 21, test at zoom 21 to 18) for the box-by-box comparison |
+| `scripts/predict_yolo.py` | Saves YOLO11s predictions in the same layout (validation and test at zoom 21 to 18) for the box-by-box comparison, and with `--report` scores them under the protocol into `reports/eval_yolo11s_s0_320.json` |
 | `scripts/score_analysis.py` | For every test box: the best-IoU prediction of each model and its score, per size band, plus how many boxes of the band touch a tile edge |
 | `scripts/threshold_sweep.py` | Validation F1 in 0.01 steps against the protocol grid; the test split is read only at the two thresholds chosen on validation |
 | `reports/eval_client_{384,512,640,768}.json` | The client checkpoint at four inference sizes; `eval_client_512_aa.json` is 512 px with the antialiased resize. Each report carries the split counts checked against the manifest (`splits`), the validation block at every zoom (`val`) and the test block (`test`) |
 | `reports/score_analysis.json` | The box-by-box comparison with YOLO11s (320 px, seed 0, the packaged model) |
 | `reports/threshold_sweep_client_512.json`, `threshold_sweep_yolo11s_320.json` | The fine-grid sweeps |
-| `reports/preds_yolo11s_s0_320.json` | YOLO11s predictions used by the analysis (2 MB) |
+| `reports/eval_yolo11s_s0_320.json` | The YOLO11s reference (320 px, seed 0, the packaged model) scored under the same protocol and in the same report layout: split counts, validation at every zoom, test at every zoom, plain and weighted AP50 |
+| `reports/preds_yolo11s_s0_320.json` | YOLO11s predictions (validation and test at every zoom, 3 MB) used by the score analysis and the threshold sweep |
 | `weights/rfdetr_s_512_s0_client_config.json` | The training configuration the client sent with the checkpoint |
 | `configs/eval.yaml`, `solar_modeling/` | Threshold grid, zoom shifts, size bands; the scorer shared with the YOLO11s trials plus `average_precision_weighted` |
 | `tests/` | Plumbing tests: metrics, zoom degradation, COCO reading, score analysis on synthetic boxes, clear messages without data |
@@ -41,7 +42,7 @@ AP50, FP/km2 and the zoom-18 AP50 match. F1 and the small-box recall differ by 0
 | RF-DETR-S (client) | 0.817 | 0.640 | 0.905 | 0.859 | 0.356 | 0.320 |
 | YOLO11s v1 seed 0 | 0.765 | 0.631 | 0.863 | 0.792 | 0.422 | 0.254 |
 
-The validation AP50 moves from 0.817 to 0.640 once empty-tile false positives are weighted like F1 (the client reported 0.643). On validation the two models are tied after weighting (the split has 141 positive tiles against 794 sampled empty ones, so five false positives weigh 116); on test RF-DETR keeps a clear lead at zoom 21 and loses it at zoom 18 on the plain metric only. The YOLO11s weighted numbers are from the `detector_comparison_and_model_choice` table, which rescores its saved predictions with this scorer.
+The validation AP50 moves from 0.817 to 0.640 once empty-tile false positives are weighted like F1 (the client reported 0.643). On validation the two models are tied after weighting (the split has 141 positive tiles against 794 sampled empty ones, so five false positives weigh 116); on test RF-DETR keeps a clear lead at zoom 21 and loses it at zoom 18 on the plain metric only. The YOLO11s numbers are from `reports/eval_yolo11s_s0_320.json`, the same scorer applied to its predictions (`predict_yolo.py --report`).
 
 ## The client's points, checked
 
@@ -53,7 +54,7 @@ The validation AP50 moves from 0.817 to 0.640 once empty-tile false positives ar
 | 16 to 32 px | 151 | 148 | 0.57 | 151 | 0.82 | 0.62 | 0.87 |
 | over 32 px | 420 | 414 | 0.75 | 419 | 0.89 | 0.83 | 0.88 |
 
-YOLO finds the small panels (70 of 86 have a YOLO box at IoU 0.5) but scores them far below its threshold, so they are lost; RF-DETR scores the same boxes near its threshold. That is the set-prediction argument in numbers. RF-DETR emits 277 boxes per tile at the 0.001 floor against 6.4 for YOLO after NMS, so a chance match is more likely for it; the median scores, not the localisation counts, carry the finding. Whether the pretraining or the head is responsible cannot be separated without a controlled run (same backbone, two heads), which does not exist here.
+YOLO finds the small panels (70 of 86 have a YOLO box at IoU 0.5) but scores them far below its threshold, so they are lost; RF-DETR scores the same boxes near its threshold. That is the set-prediction argument in numbers. RF-DETR emits 277 boxes per tile at the 0.001 floor against 6.5 for YOLO after NMS, so a chance match is more likely for it; the median scores, not the localisation counts, carry the finding. Whether the pretraining or the head is responsible cannot be separated without a controlled run (same backbone, two heads), which does not exist here.
 
 **2. But "under 16 px" mostly means "cut by the tile edge".** 85 of the 86 test boxes under 16 px touch a tile edge (train: 595 of 631, 94 %; validation: 34 of 37, 92 %; `touching_edge` in the report). The median panel short side is 36 px on train and 41 px on test. So the size-band metric measures the recovery of panel fragments, not the detection of tiny panels. At the fAIr zoom levels a whole panel under 16 px only appears at zoom 19 and coarser, where the client checkpoint is weaker than YOLO11s (zoom 18 AP50 0.356 against 0.422).
 
@@ -98,7 +99,7 @@ python scripts/convert_yolo_to_coco.py --src data/yolo_freetown --dst data/coco_
 python scripts/evaluate_rfdetr.py --weights weights/rfdetr_s_512_s0_client.pth --data-dir data/coco_freetown --out reports/eval_client_512.json --save-preds reports/preds_client_512.json
 python scripts/evaluate_rfdetr.py --weights weights/rfdetr_s_512_s0_client.pth --data-dir data/coco_freetown --antialias --out reports/eval_client_512_aa.json
 python scripts/evaluate_rfdetr.py --weights weights/rfdetr_s_512_s0_client.pth --data-dir data/coco_freetown --shape 384 --out reports/eval_client_384.json   # also 640 and 768
-python scripts/predict_yolo.py --weights weights/yolo11s_coco_seed0_320_best.pt --data-dir data/coco_freetown --imgsz 320 --out reports/preds_yolo11s_s0_320.json
+python scripts/predict_yolo.py --weights weights/yolo11s_coco_seed0_320_best.pt --data-dir data/coco_freetown --imgsz 320 --out reports/preds_yolo11s_s0_320.json --report reports/eval_yolo11s_s0_320.json
 python scripts/score_analysis.py --rfdetr reports/preds_client_512.json --yolo reports/preds_yolo11s_s0_320.json --data-dir data/coco_freetown --out reports/score_analysis.json
 python scripts/threshold_sweep.py --preds reports/preds_client_512.json --data-dir data/coco_freetown --out reports/threshold_sweep_client_512.json
 python scripts/threshold_sweep.py --preds reports/preds_yolo11s_s0_320.json --data-dir data/coco_freetown --out reports/threshold_sweep_yolo11s_320.json

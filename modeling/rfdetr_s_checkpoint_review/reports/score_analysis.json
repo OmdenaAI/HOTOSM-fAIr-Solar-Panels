@@ -47,7 +47,7 @@
   },
   "yolo11s": {
     "conf": 0.5,
-    "preds_per_tile_at_floor": 6.4,
+    "preds_per_tile_at_floor": 6.5,
     "preds_per_tile_at_conf": 0.51,
     "by_size": {
       "<16px": {
@@ -71,7 +71,7 @@
         "above_chosen_conf": 93,
         "recall_at_conf": 0.616,
         "score_quartiles": [
-          0.408,
+          0.409,
           0.573,
           0.692
         ]
