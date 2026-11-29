@@ -4,7 +4,7 @@ Question: does the one detector outside the RF-DETR family with a published reci
 
 Model: DEIM on the D-FINE-S / HGNetv2-B0 network (github.com/ShihuaHuang95/DEIM, Apache-2.0, commit 09d35d5), 10.2 M parameters, fine-tuned from the authors' COCO checkpoint (Google Drive id `1tB8gVJNrfb6dhFvoHJECKOF5VpkthhfC`, 41.9 MB; the Objects365-pretrained weights they publish exist only for the X model, so this is a COCO-to-Freetown fine-tune like every RF-DETR row). Input 512 px like the RF-DETR rows, batch 4 (6 GB GPU), 16 epochs, flat-cosine learning rate, EMA, mixed precision, class heads re-initialised for one class. Scoring follows `EVALUATION_PROTOCOL.md` with a scorer that mirrors the RF-DETR one line for line: the confidence is chosen on validation at native zoom, test is scored once at zoom 21 to 18, empty tiles are re-weighted, and the report has the same layout as the RF-DETR reports, so the row is directly comparable with the RF-DETR rows of `rfdetr_s_checkpoint_review`, `rfdetr_zoom_degradation_training` and `rfdetr_online_degradation_and_nano`.
 
-Two shims were needed to run the framework on this machine, both kept with the folder: torchvision 0.26 dispatches v2 transforms through `transform()` and `make_params()`, where DEIM's `PadToSize`, `ConvertBoxes` and `ConvertPILImage` still define the old `_transform()` and `_get_params()`, so `deim/patches/torchvision_0.21_transform_hooks.diff` adds aliases (seven lines, no behaviour change); and when the base environment carries a tensorflow built for numpy 1.x, tensorboard tries to import it and crashes, which the empty `tensorboard/compat/notf.py` switch that tensorboard documents turns off. Data: `deim/configs/freetown_detection.yml` points at the COCO layout written by `scripts/convert_yolo_to_coco.py`; with `remap_mscoco_category` off DEIM uses the category id as the label, so id 0 with `num_classes: 1` needs no remapped copy of the annotations, and empty tiles load as images without boxes (checked: a batch of empties trains). A 2-epoch smoke test on 64 + 64 tiles ran on CPU and on the GPU before the full run.
+Two shims were needed to run the framework on this machine, both kept with the folder: torchvision 0.26 dispatches v2 transforms through `transform()` and `make_params()`, where DEIM's `PadToSize`, `ConvertBoxes` and `ConvertPILImage` still define the old `_transform()` and `_get_params()`, so `deim/patches/torchvision_0.21_transform_hooks.diff` adds aliases (seven lines, no behaviour change); and when the base environment carries a tensorflow built for numpy 1.x, tensorboard tries to import it and crashes, which the empty `tensorboard/compat/notf.py` switch that tensorboard documents turns off (kept as `deim/patches/tensorboard_compat_notf.py`). Data: `deim/configs/freetown_detection.yml` points at the COCO layout written by `scripts/convert_yolo_to_coco.py`; with `remap_mscoco_category` off DEIM uses the category id as the label, so id 0 with `num_classes: 1` needs no remapped copy of the annotations, and empty tiles load as images without boxes (checked: a batch of empties trains). A 2-epoch smoke test on 64 + 64 tiles ran on CPU and on the GPU before the full run.
 
 ## What is here
 | Path | Content |
@@ -14,6 +14,7 @@ Two shims were needed to run the framework on this machine, both kept with the f
 | `deim/configs/deim_dfine_s_512_freetown_16ep.yml` | The 16-epoch overlay (includes the file above): epochs, flat phase, augmentation policy, `stop_epoch` |
 | `deim/configs/smoke.yml` | 2-epoch plumbing check on 64 + 64 tiles |
 | `deim/patches/torchvision_0.21_transform_hooks.diff` | The transform-hook aliases, applied to the clone with `git apply` |
+| `deim/patches/tensorboard_compat_notf.py` | The tensorboard shim: the empty `compat/notf.py` module that turns off the tensorflow import, copied into the DEIM environment |
 | `deim/make_smoke_subsets.py` | Writes the two smoke annotation files (48 + 16 and 32 + 32 tiles, images referenced in place) |
 | `deim/run_deim.sh` | Smoke test, the 16-epoch run, protocol scoring and CPU latency, in order |
 | `deim/runs/deim_dfine_s_512/log.txt` | One line per epoch: training losses, validation COCO metrics, parameter count |
@@ -98,7 +99,7 @@ Two environments. The RF-DETR scorer and the RF-DETR half of the latency measure
 
 ```bash
 python -m venv --system-site-packages deim-env && deim-env/Scripts/pip install "faster-coco-eval>=1.6.5" calflops transformers "tensorboard>=2.18" gdown
-echo "# keep tensorboard from importing tensorflow" > deim-env/Lib/site-packages/tensorboard/compat/notf.py   # only if the base environment has an old tensorflow
+cp deim/patches/tensorboard_compat_notf.py deim-env/Lib/site-packages/tensorboard/compat/notf.py   # only if the base environment has an old tensorflow
 git clone --depth 1 https://github.com/ShihuaHuang95/DEIM deim/DEIM && git -C deim/DEIM apply ../patches/torchvision_0.21_transform_hooks.diff
 python -m gdown 1tB8gVJNrfb6dhFvoHJECKOF5VpkthhfC -O deim/weights/deim_dfine_s_coco.pth
 python scripts/convert_yolo_to_coco.py --src data/yolo_freetown --dst data/coco_freetown   # the staged YOLO split of the dataset conversion task
