@@ -1,0 +1,94 @@
+{
+  "rfdetr": {
+    "conf": 0.6,
+    "preds_per_tile_at_floor": 276.8,
+    "preds_per_tile_at_conf": 0.62,
+    "by_size": {
+      "<16px": {
+        "n": 86,
+        "touching_edge": 85,
+        "localised_any_score": 72,
+        "median_score_when_found": 0.622,
+        "above_chosen_conf": 40,
+        "recall_at_conf": 0.465,
+        "score_quartiles": [
+          0.415,
+          0.622,
+          0.742
+        ]
+      },
+      "16-32px": {
+        "n": 151,
+        "touching_edge": 121,
+        "localised_any_score": 151,
+        "median_score_when_found": 0.824,
+        "above_chosen_conf": 132,
+        "recall_at_conf": 0.874,
+        "score_quartiles": [
+          0.71,
+          0.824,
+          0.86
+        ]
+      },
+      ">32px": {
+        "n": 420,
+        "touching_edge": 252,
+        "localised_any_score": 419,
+        "median_score_when_found": 0.887,
+        "above_chosen_conf": 368,
+        "recall_at_conf": 0.876,
+        "score_quartiles": [
+          0.821,
+          0.887,
+          0.915
+        ]
+      }
+    }
+  },
+  "yolo11s": {
+    "conf": 0.5,
+    "preds_per_tile_at_floor": 6.4,
+    "preds_per_tile_at_conf": 0.51,
+    "by_size": {
+      "<16px": {
+        "n": 86,
+        "touching_edge": 85,
+        "localised_any_score": 70,
+        "median_score_when_found": 0.188,
+        "above_chosen_conf": 4,
+        "recall_at_conf": 0.047,
+        "score_quartiles": [
+          0.058,
+          0.188,
+          0.356
+        ]
+      },
+      "16-32px": {
+        "n": 151,
+        "touching_edge": 121,
+        "localised_any_score": 148,
+        "median_score_when_found": 0.573,
+        "above_chosen_conf": 93,
+        "recall_at_conf": 0.616,
+        "score_quartiles": [
+          0.408,
+          0.573,
+          0.692
+        ]
+      },
+      ">32px": {
+        "n": 420,
+        "touching_edge": 252,
+        "localised_any_score": 414,
+        "median_score_when_found": 0.75,
+        "above_chosen_conf": 348,
+        "recall_at_conf": 0.829,
+        "score_quartiles": [
+          0.624,
+          0.75,
+          0.816
+        ]
+      }
+    }
+  }
+}
