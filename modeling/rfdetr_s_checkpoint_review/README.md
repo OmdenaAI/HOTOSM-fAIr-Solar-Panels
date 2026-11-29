@@ -33,7 +33,17 @@ Threshold chosen on validation: 0.6. Inference at 512 px, the training size.
 | Rescored here | 0.905 | 0.829 | 0.839 | 0.819 | 0.47 | 9.7 | 0.356 | 20 (unoptimised PyTorch predict path) |
 | YOLO11s v1 (320 px, seed 0) | 0.864 | 0.744 | 0.830 | 0.674 | 0.05 | 9.7 | 0.422 | 4 |
 
-AP50, FP/km2 and the zoom-18 AP50 match. F1 and the small-box recall differ by 0.01 to 0.05, inside what the threshold grid and the resize explain: the antialiased resize changes nothing (AP50 0.905, F1 0.830), and a 0.01-step validation grid moves the threshold to 0.59 and test F1 by +0.002 (0.831). For YOLO11s the same fine grid moves 0.5 to 0.45 and test F1 from 0.744 to 0.759. The client's F1 of 0.842 therefore comes from their scorer or threshold grid, not from the model. The ms per tile is rfdetr's plain predict path, which warns that it is not optimised for inference; it is not a deployment number.
+Which of the client's five headline numbers reproduce, one by one:
+
+| Client number | Client | Here | Reproduces? | Why |
+|---|---|---|---|---|
+| AP50 at zoom 21 | 0.906 | 0.905 | yes | same ranking of the same boxes; 0.001 is far inside the 0.01 noise floor |
+| FP/km2 at zoom 21 | 9.7 | 9.7 | yes | the same two false-positive boxes on the 577 empty tiles |
+| AP50 at zoom 18 | 0.357 | 0.356 | yes | same degradation, same boxes |
+| F1 at zoom 21 | 0.842 | 0.829 | no, by 0.013 | the operating point, not the model: a 0.01-step grid moves our F1 to 0.831, the antialiased resize to 0.830; the rest is the client's scorer or threshold grid; inside the 0.05 F1 floor |
+| Recall under 16 px | 0.52 | 0.47 | no, by 0.05 | the same threshold and resize effects on 86 boxes (0.05 is four boxes); inside the 0.2 floor on this band |
+
+So three of the five reproduce exactly and the two threshold-dependent ones differ by less than the noise floor, inside what the threshold grid and the resize explain: the antialiased resize changes nothing (AP50 0.905, F1 0.830), and a 0.01-step validation grid moves the threshold to 0.59 and test F1 by +0.002 (0.831). For YOLO11s the same fine grid moves 0.5 to 0.45 and test F1 from 0.744 to 0.759. The client's F1 of 0.842 therefore comes from their scorer or threshold grid, not from the model. The ms per tile is rfdetr's plain predict path, which warns that it is not optimised for inference; it is not a deployment number.
 
 **Weighted AP50, both models, same scorer** (`ap50_weighted`: every empty-tile false positive counted `neg_scale` times, 23.2 on validation and 23.5 on test):
 
@@ -89,7 +99,7 @@ Validation (935 tiles, 141 with panels, 794 sampled empty tiles, `neg_scale` 23.
 The inference size is chosen here, not on test: 512 px has the best validation F1 at native zoom (0.650 against 0.642 to 0.646), the antialiased resize changes nothing on validation either, and 640 px buys 0.013 validation AP50 at twice the cost with a lower F1. With 141 positive validation tiles the coarse-zoom columns are noisy (one false-positive box moves zoom 18 F1 by several hundredths), and none of the sizes separates from 512 there. 512 px stays the inference size, and the test numbers above are reported once after that choice.
 
 ## Statement
-The client's numbers reproduce. RF-DETR-S is the accuracy model at native zoom (+0.04 AP50 and +0.08 F1 over YOLO11s v1, the same two false-positive boxes) because it scores the same small boxes higher, not because it sees more of them; the "recall under 16 px" headline should be read as recall on edge fragments. Its weakness is coarse zoom (zoom 18 AP50 0.36), which inference size and tiling cannot fix and which the training tasks address. The weighted AP50 is reported from here on next to the plain one.
+Three of the client's five headline numbers reproduce exactly (AP50 0.905, FP/km2 9.7, zoom-18 AP50 0.356); F1 (0.829 against 0.842) and recall under 16 px (0.47 against 0.52) do not, by less than the noise floor, and the difference sits in the threshold grid and the resize, not in the model. RF-DETR-S is the accuracy model at native zoom (+0.04 AP50 and +0.08 F1 over YOLO11s v1, the same two false-positive boxes) because it scores the same small boxes higher, not because it sees more of them; the "recall under 16 px" headline should be read as recall on edge fragments. Its weakness is coarse zoom (zoom 18 AP50 0.36), which inference size and tiling cannot fix and which the training tasks address. The weighted AP50 is reported from here on next to the plain one.
 
 ## Run
 ```bash
