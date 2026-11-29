@@ -1,0 +1,10 @@
+# Two environments. The RF-DETR scorer and the latency script run in the project's RF-DETR environment:
+#   after torch and torchvision for your GPU (https://pytorch.org/get-started/locally/)
+rfdetr[train]==1.12.1
+pytorch_lightning==2.6.6
+numpy
+pillow
+pyyaml
+pytest
+# DEIM itself runs in a second environment on the same torch (see the README): the clone at deim/DEIM plus
+#   faster-coco-eval>=1.6.5  calflops  transformers  tensorboard>=2.18  gdown

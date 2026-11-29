@@ -1,0 +1,30 @@
+# Plumbing check: the 512 config on 64 train / 64 validation tiles (deim/smoke/*.json, built by
+# deim/make_smoke_subsets.py), 2 epochs so both the mosaic/mixup stage (epoch 0) and the plain-augmentation stage (epoch 1) run.
+#   CPU:  python deim/DEIM/train.py -c deim/configs/smoke.yml -t deim/weights/deim_dfine_s_coco.pth --seed 0 -d cpu
+#   GPU:  python deim/DEIM/train.py -c deim/configs/smoke.yml -t deim/weights/deim_dfine_s_coco.pth --seed 0 -d cuda --use-amp
+__include__: [
+  './deim_dfine_s_512_freetown.yml',
+]
+
+output_dir: deim/runs/smoke
+print_freq: 4
+epoches: 2
+warmup_iter: 8
+flat_epoch: 1
+no_aug_epoch: 0
+
+train_dataloader:
+  num_workers: 2
+  dataset:
+    ann_file: deim/smoke/train.json
+    transforms:
+      policy:
+        epoch: [0, 1, 2]
+  collate_fn:
+    mixup_epochs: [0, 1]
+    stop_epoch: 2
+
+val_dataloader:
+  num_workers: 2
+  dataset:
+    ann_file: deim/smoke/valid.json

@@ -1,0 +1,30 @@
+{
+  "RF-DETR-S 512 (client)": {
+    "model": "rfdetr",
+    "weights": "weights/rfdetr_s_512_s0_client.pth",
+    "shape": 512,
+    "tiles": 100,
+    "batch": 1,
+    "ms_per_tile_mean": 305.98512499942444,
+    "ms_per_tile_median": 305.91809999896213,
+    "ms_per_tile_p90": 319.4894999905955,
+    "threads": 8,
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "torch": "2.11.0+cu126",
+    "measured": "2026-11-22 23:59"
+  },
+  "DEIM-D-FINE-S 512": {
+    "model": "deim",
+    "weights": "deim/runs/deim_dfine_s_512/best_stg2.pth",
+    "shape": 512,
+    "tiles": 100,
+    "batch": 1,
+    "ms_per_tile_mean": 208.96413600072265,
+    "ms_per_tile_median": 207.4364999862155,
+    "ms_per_tile_p90": 221.93150001112372,
+    "threads": 8,
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "torch": "2.11.0+cu126",
+    "measured": "2026-11-23 00:00"
+  }
+}

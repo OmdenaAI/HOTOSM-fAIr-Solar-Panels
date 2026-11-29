@@ -1,0 +1,30 @@
+# Same run as deim_dfine_s_512_freetown.yml, schedule cut from 60 to 16 epochs.
+# Why: on this GPU one epoch takes about 31 min (0.75 s per iteration at batch 4; the training loop is CPU-bound,
+# GPU 35-45 % busy), so 60 epochs would be 31 hours. The run was resumed after epoch 4 from last.pth with this file:
+#   python deim/DEIM/train.py -c deim/configs/deim_dfine_s_512_freetown_16ep.yml \
+#       -r deim/runs/deim_dfine_s_512/last.pth --seed 0 -d cuda --use-amp
+# DEIM computes the flat-cosine learning rate from the global iteration against the totals in the config, and
+# epochs 0-4 sit in the flat phase of both schedules (warm-up 1000 iterations, then the base rate), so the resumed
+# run has exactly the learning-rate and augmentation history a fresh 16-epoch run would have had.
+# Schedule (same shape as the 60-epoch one):
+#   epochs  0-1   plain augmentation (DEIM keeps the first epochs without mosaic / photometric / zoom-out / IoU-crop)
+#   epochs  2-7   mosaic (p 0.5) + mixup (p 0.5) + photometric + zoom-out + IoU-crop + flip + multi-scale
+#   epochs  8-13  same without mosaic / mixup
+#   epochs 14-15  no augmentation, single scale, EMA refreshed from the best stage-1 checkpoint (stop_epoch)
+# Learning rate: flat to epoch 9 (2 + 14 // 2), cosine to half the base rate at epoch 14, held for the last two epochs.
+__include__: [
+  './deim_dfine_s_512_freetown.yml',
+]
+
+epoches: 16
+flat_epoch: 9
+no_aug_epoch: 2
+
+train_dataloader:
+  dataset:
+    transforms:
+      policy:
+        epoch: [2, 8, 14]
+  collate_fn:
+    mixup_epochs: [2, 8]
+    stop_epoch: 14

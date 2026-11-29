@@ -1,0 +1,44 @@
+# Freetown solar tiles in the Roboflow COCO layout built by scripts/convert_yolo_to_coco.py.
+# One category, id 0 = solar_panel. remap_mscoco_category is off, so DEIM uses the category id as the label directly
+# (label 0 of num_classes 1); no copy of the annotation files is needed. Empty tiles are images without annotations
+# and are loaded as such. Paths are relative to the task folder: run train.py from there.
+task: detection
+
+evaluator:
+  type: CocoEvaluator
+  iou_types: ['bbox', ]
+
+num_classes: 1
+remap_mscoco_category: False
+
+train_dataloader:
+  type: DataLoader
+  dataset:
+    type: CocoDetection
+    img_folder: data/coco_freetown/train
+    ann_file: data/coco_freetown/train/_annotations.coco.json
+    return_masks: False
+    transforms:
+      type: Compose
+      ops: ~
+  shuffle: True
+  num_workers: 4
+  drop_last: True
+  collate_fn:
+    type: BatchImageCollateFunction
+
+val_dataloader:
+  type: DataLoader
+  dataset:
+    type: CocoDetection
+    img_folder: data/coco_freetown/valid
+    ann_file: data/coco_freetown/valid/_annotations.coco.json
+    return_masks: False
+    transforms:
+      type: Compose
+      ops: ~
+  shuffle: False
+  num_workers: 4
+  drop_last: False
+  collate_fn:
+    type: BatchImageCollateFunction

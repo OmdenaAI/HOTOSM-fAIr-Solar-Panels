@@ -1,0 +1,94 @@
+# DEIM-D-FINE-S on the Freetown tiles, 512 px input, 60 epochs, fine-tuned from the COCO checkpoint
+# (deim/weights/deim_dfine_s_coco.pth, passed with -t). Started from DEIM/configs/deim_dfine/deim_hgnetv2_s_coco.yml;
+# every delta against that file is listed in the README.
+#
+#   python deim/DEIM/train.py -c deim/configs/deim_dfine_s_512_freetown.yml \
+#       -t deim/weights/deim_dfine_s_coco.pth --use-amp --seed 0 -d cuda
+#
+# Schedule (60 epochs, Dense O2O as in the paper: strong augmentation for the first half, none at the end):
+#   epochs  0-1   warm-up without mosaic / photometric / zoom-out / IoU-crop (DEIM keeps the first epochs plain)
+#   epochs  2-29  mosaic (p 0.5) + mixup (p 0.5) + photometric + zoom-out + IoU-crop + flip + multi-scale
+#   epochs 30-57  same without mosaic / mixup
+#   epochs 58-59  no augmentation, single scale, EMA refreshed from the best stage-1 checkpoint (stop_epoch)
+# Learning rate: flat-cosine, 1000 warm-up iterations, flat to epoch 31 (2 + 58 // 2, the DEIM formula), cosine to
+# half the base rate at epoch 58, held there for the two no-augmentation epochs.
+__include__: [
+  '../DEIM/configs/deim_dfine/deim_hgnetv2_s_coco.yml',
+  './freetown_detection.yml',
+]
+
+output_dir: deim/runs/deim_dfine_s_512
+print_freq: 200
+checkpoint_freq: 20
+
+use_amp: True
+use_ema: True
+ema:
+  type: ModelEMA
+  decay: 0.9999
+  warmups: 1000
+  start: 0
+
+eval_spatial_size: [512, 512]   # h w
+
+epoches: 60
+clip_max_norm: 0.1
+
+lrsheduler: flatcosine
+lr_gamma: 0.5
+warmup_iter: 1000
+flat_epoch: 31
+no_aug_epoch: 2
+
+optimizer:
+  type: AdamW
+  params:
+    -
+      params: '^(?=.*backbone)(?!.*bn).*$'
+      lr: 0.00002
+    -
+      params: '^(?=.*(?:norm|bn)).*$'     # except bias
+      weight_decay: 0.
+  lr: 0.0001
+  betas: [0.9, 0.999]
+  weight_decay: 0.0001
+
+train_dataloader:
+  total_batch_size: 4
+  num_workers: 4
+  dataset:
+    transforms:
+      ops:
+        - {type: Mosaic, output_size: 256, rotation_range: 10, translation_range: [0.1, 0.1], scaling_range: [0.5, 1.5],
+           probability: 1.0, fill_value: 0, use_cache: False, max_cached_images: 50, random_pop: True}
+        - {type: RandomPhotometricDistort, p: 0.5}
+        - {type: RandomZoomOut, fill: 0}
+        - {type: RandomIoUCrop, p: 0.8}
+        - {type: SanitizeBoundingBoxes, min_size: 1}
+        - {type: RandomHorizontalFlip}
+        - {type: Resize, size: [512, 512], }
+        - {type: SanitizeBoundingBoxes, min_size: 1}
+        - {type: ConvertPILImage, dtype: 'float32', scale: True}
+        - {type: ConvertBoxes, fmt: 'cxcywh', normalize: True}
+      policy:
+        name: stop_epoch
+        epoch: [2, 30, 58]
+        ops: ['Mosaic', 'RandomPhotometricDistort', 'RandomZoomOut', 'RandomIoUCrop']
+      mosaic_prob: 0.5
+  collate_fn:
+    type: BatchImageCollateFunction
+    base_size: 512
+    base_size_repeat: 3
+    mixup_prob: 0.5
+    mixup_epochs: [2, 30]
+    stop_epoch: 58
+    ema_restart_decay: 0.9999
+
+val_dataloader:
+  total_batch_size: 16
+  num_workers: 4
+  dataset:
+    transforms:
+      ops:
+        - {type: Resize, size: [512, 512], }
+        - {type: ConvertPILImage, dtype: 'float32', scale: True}
