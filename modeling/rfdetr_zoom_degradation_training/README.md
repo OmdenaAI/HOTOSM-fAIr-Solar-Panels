@@ -38,6 +38,18 @@ Training uses `scripts/train_rfdetr.py`: the client's run configuration (`weight
 
 ## Results on the Freetown test split (960 tiles, 383 with panels, 657 boxes, 577 empty)
 
+The five checkpoints in one table (confidence chosen on native-zoom validation; "FP boxes" counts false-positive boxes on the 577 empty tiles at that confidence, which the protocol weights 23.5 times in precision and F1; best epoch by validation mAP of the EMA model):
+
+| Checkpoint | conf | AP50 z21 | F1 z21 | AP50 z18 | F1 z18 | R <16 px z21 | FP boxes z21 | FP boxes z18 | best / last epoch | time |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Zoom fine-tune | 0.6 | 0.908 | 0.824 | 0.781 | 0.593 | 0.42 | 2 | 7 | 1 / 4 | 1 h 07 |
+| Baseline, client recipe here | 0.6 | 0.899 | 0.783 | 0.395 | 0.120 | 0.29 | 3 | 0 | 2 / 7 | 1 h 30 |
+| Zoom-augmented from scratch | 0.5 | 0.910 | 0.822 | 0.816 | 0.581 | 0.49 | 3 | 16 | 4 / 9 | 3 h 50 |
+| Hard-negative fine-tune, seed 0 | 0.5 | 0.896 | 0.821 | 0.790 | 0.665 | 0.48 | 3 | 5 | 1 / 2 | 2 h 36 (GPU shared; 51 min alone) |
+| Hard-negative fine-tune, seed 1 | 0.6 | 0.896 | 0.826 | 0.775 | 0.594 | 0.40 | 2 | 8 | 1 / 2 | 51 min |
+
+The client checkpoint, rescored here as the reference row, sits at AP50 0.905 / F1 0.829 at z21 and 0.356 / 0.210 at z18. The two tables below break the same numbers down.
+
 Native zoom (z21). "FP boxes" counts false-positive boxes on the 577 empty tiles at the chosen confidence; the protocol weights each of them 23.5 times in precision and F1.
 
 | Checkpoint | conf | val F1 | AP50 | weighted AP50 | P | R | F1 | R <16 px | FP boxes | best / last epoch | time |
