@@ -1,0 +1,10 @@
+{
+  "weights": "runs/zoomft_hardneg/checkpoint_best_total.pth",
+  "model": "small",
+  "resolution": 512,
+  "opset": 17,
+  "batch_size": 1,
+  "onnx": "reports/onnx/rfdetr_s_hardneg/rfdetr-small.onnx",
+  "size_mb": 121.3,
+  "sha256": "b9cf0fcb79add981235b37da5744bd32ba813bd4801f01c81bfc0042abb8216e"
+}

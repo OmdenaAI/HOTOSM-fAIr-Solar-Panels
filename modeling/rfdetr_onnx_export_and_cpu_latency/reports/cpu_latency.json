@@ -1,0 +1,58 @@
+{
+  "RF-DETR-S 512 (client)": {
+    "model": "rfdetr",
+    "weights": "weights/rfdetr_s_512_s0_client.pth",
+    "shape": 512,
+    "tiles": 100,
+    "batch": 1,
+    "ms_per_tile_mean": 391.39549298910424,
+    "ms_per_tile_median": 389.05265007633716,
+    "ms_per_tile_p90": 410.14870000071824,
+    "threads": 8,
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "torch": "2.11.0+cu126",
+    "measured": "2026-12-04 13:55"
+  },
+  "DEIM-D-FINE-S 512": {
+    "model": "deim",
+    "weights": "deim/runs/deim_dfine_s_512/best_stg2.pth",
+    "shape": 512,
+    "tiles": 100,
+    "batch": 1,
+    "ms_per_tile_mean": 208.96413600072265,
+    "ms_per_tile_median": 207.4364999862155,
+    "ms_per_tile_p90": 221.93150001112372,
+    "threads": 8,
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "torch": "2.11.0+cu126",
+    "measured": "2026-11-23 00:00"
+  },
+  "RF-DETR-N 384 (online, corrected)": {
+    "model": "rfdetr",
+    "weights": "runs/rfdetr_n_384_online40_fix/checkpoint_best_total.pth",
+    "shape": 384,
+    "tiles": 100,
+    "batch": 1,
+    "ms_per_tile_mean": 224.4250830146484,
+    "ms_per_tile_median": 229.36500003561378,
+    "ms_per_tile_p90": 243.9139001071453,
+    "threads": 8,
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "torch": "2.11.0+cu126",
+    "measured": "2026-12-04 13:53"
+  },
+  "RF-DETR-S 512 (hard-negative fine-tune)": {
+    "model": "rfdetr",
+    "weights": "runs/zoomft_hardneg/checkpoint_best_total.pth",
+    "shape": 512,
+    "tiles": 100,
+    "batch": 1,
+    "ms_per_tile_mean": 418.3524230029434,
+    "ms_per_tile_median": 397.795399883762,
+    "ms_per_tile_p90": 462.8528000321239,
+    "threads": 8,
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "torch": "2.11.0+cu126",
+    "measured": "2026-12-04 13:54"
+  }
+}

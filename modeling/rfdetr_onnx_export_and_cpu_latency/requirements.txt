@@ -1,0 +1,9 @@
+# After installing torch and torchvision for your GPU (https://pytorch.org/get-started/locally/)
+rfdetr[train]==1.12.1
+pytorch_lightning==2.6.6
+numpy
+pillow
+pyyaml
+pytest
+onnx>=1.17
+onnxruntime>=1.20

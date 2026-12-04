@@ -1,0 +1,10 @@
+{
+  "weights": "runs/rfdetr_n_384_online40_fix/checkpoint_best_total.pth",
+  "model": "nano",
+  "resolution": 384,
+  "opset": 17,
+  "batch_size": 1,
+  "onnx": "reports/onnx/rfdetr_n_384_online40_fix/rfdetr-nano.onnx",
+  "size_mb": 114.2,
+  "sha256": "6fdc8f20ccdf61ce051ae4e0a4c8e05b1739979f6162273a52b4730e8769591a"
+}
