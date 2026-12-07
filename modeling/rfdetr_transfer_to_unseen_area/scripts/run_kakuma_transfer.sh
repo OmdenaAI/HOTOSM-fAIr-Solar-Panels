@@ -5,6 +5,7 @@
 # scoring of the client S, the hard-negative S and the N 384 checkpoints (threshold chosen on the split's validation
 # tiles), a 10-epoch fine-tune of the two candidates on the split's train tiles at lr 2e-5, and a COCO-start run of S
 # with the client recipe as the "no Freetown pretraining" reference. One job at a time on a 6 GB GPU.
+set -euo pipefail  # a failed training or scoring stops the chain instead of leaving a start "missing" in the summary
 cd "$(dirname "$0")/.."
 SRC=${KAKUMA_SPLITS:-../few_tile_adaptation_check/data/kakuma_adapt}
 mkdir -p reports/kakuma
@@ -19,6 +20,7 @@ m["tile_ground_m"] = round(256 * 0.0497, 3); m["nominal_gsd_m"] = 0.0497   # the
 for s in m["splits"].values(): s.setdefault("neg_scale", 1.0)
 json.dump(m, open(p, "w"), indent=1)
 PYEOF
+  cp "$D/manifest.json" reports/kakuma/manifest_$s.json   # the training counts of the split, kept with the reports (data/ is not committed)
 done
 score() {  # weights model data report
   python scripts/evaluate_rfdetr.py --weights "$1" --model "$2" --data-dir "$3" --out "$4"

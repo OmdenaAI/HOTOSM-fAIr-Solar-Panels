@@ -1,0 +1,45 @@
+{
+ "source": "kakuma tiles held out of the pretraining set, panels merged at 0.5 m",
+ "tile_px": 256,
+ "splits": {
+  "train": {
+   "positives": 83,
+   "negatives": 69,
+   "boxes": 96,
+   "neg_scale": 1.0
+  },
+  "val": {
+   "positives": 46,
+   "negatives": 18,
+   "boxes": 49,
+   "neg_scale": 1.0
+  },
+  "test": {
+   "positives": 34,
+   "negatives": 19,
+   "boxes": 35,
+   "neg_scale": 1.0
+  }
+ },
+ "groups": {
+  "train": [
+   "kakuma_15_tile_25",
+   "kakuma_17_tile_1",
+   "kalobeyei_01_tile_5",
+   "kalobeyei_03_tile_10",
+   "kalobeyei_03_tile_22",
+   "kalobeyei_03_tile_6"
+  ],
+  "val": [
+   "kakuma_17_tile_11",
+   "kalobeyei_03_tile_11"
+  ],
+  "test": [
+   "kakuma_17_tile_5",
+   "kalobeyei_03_tile_7",
+   "kalobeyei_03_tile_8"
+  ]
+ },
+ "tile_ground_m": 12.723,
+ "nominal_gsd_m": 0.0497
+}

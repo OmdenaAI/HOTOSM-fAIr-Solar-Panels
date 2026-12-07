@@ -73,11 +73,18 @@ def degrade(img, shift: int):
 
 
 def load_model(weights: Path, device: str, model: str = "small"):
+    import torch
     from rfdetr import RFDETRNano, RFDETRSmall
 
-    # num_classes is left unset so the head size is taken from the checkpoint (1 class + background slot)
+    # The checkpoint names its class; a Nano file loaded as Small would still load (strict=False) with an untrained
+    # decoder layer and the wrong input size, so the two must agree.
     cls = {"small": RFDETRSmall, "nano": RFDETRNano}[model]
-    return cls(pretrain_weights=str(weights), device=device)
+    saved = torch.load(str(weights), map_location="cpu", weights_only=False).get("model_name")
+    if saved and saved != cls.__name__:
+        raise SystemExit(f"{weights} is a {saved} checkpoint; pass --model {'nano' if saved == 'RFDETRNano' else 'small'}")
+    # num_classes is left unset so the head size is taken from the checkpoint (1 class + background slot); the path is
+    # resolved because rfdetr sends a bare file name to its own cache folder
+    return cls(pretrain_weights=str(weights.resolve()), device=device)
 
 
 def predict(model, images_dir: Path, ids: list[str], shift: int, shape: int, batch: int, floor: float,
@@ -135,6 +142,10 @@ def run(a) -> None:
 
     ev = yaml.safe_load((ROOT / "configs" / "eval.yaml").read_text(encoding="utf-8"))["eval"]
     manifest, sets, tile_ground_m = load_sets(a.data_dir)
+    if a.device.startswith("cuda"):
+        import torch
+        if not torch.cuda.is_available():
+            raise SystemExit("no CUDA device available; pass --device cpu (slower, same numbers)")
     model = load_model(a.weights, a.device, a.model)
     shape = a.shape or model.model_config.resolution
     floor = ev["pred_conf_floor"]
@@ -170,7 +181,7 @@ def main() -> None:
     ap.add_argument("--save-preds", type=Path, default=None, help="also save raw predictions (val and test, z21..z18)")
     ap.add_argument("--shape", type=int, default=None, help="inference size; default = the checkpoint's resolution")
     ap.add_argument("--batch", type=int, default=16)
-    ap.add_argument("--device", default="cuda")
+    ap.add_argument("--device", default="cuda", help="cuda (default) or cpu")
     ap.add_argument("--antialias", action="store_true", help="antialiased resize to the model input (see rfdetr predict docs)")
     ap.add_argument("--model", choices=["small", "nano"], default="small", help="RF-DETR size the checkpoint belongs to")
     a = ap.parse_args()

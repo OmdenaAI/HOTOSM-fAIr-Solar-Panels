@@ -5,7 +5,8 @@
 Reads eval_<start>_<split>.json for the six starts (three checkpoints zero-shot, two fine-tuned, the COCO-start
 reference) on the three splits, and writes two tables: mean over the splits with the range in brackets, and every split
 on its own (confidence chosen on the split's validation tiles, validation and test AP50 and F1, false-positive boxes on
-the empty test tiles). Native zoom only: the Kakuma tiles are scored at their own zoom. A start whose three reports are
+the empty test tiles), then the split sizes (training counts from manifest_<split>.json next to the reports, written by
+the run script; validation and test counts from the reports). Native zoom only: the Kakuma tiles are scored at their own zoom. A start whose three reports are
 not all present is listed as missing and left out of the tables.
 """
 from __future__ import annotations
@@ -45,13 +46,18 @@ def summarise(reports_dir: Path, data_root: Path | None = None) -> dict:
         per_split = {}
         for s, r in zip(SPLITS, reps):
             per_split[s] = dict(conf=r["conf_chosen_on_val"], **{c: f(r) for c, f in COLS})
-            out["splits"].setdefault(s, dict(val_tiles=r["splits"]["val"]["tiles"], test_tiles=r["splits"]["test"]["tiles"],
-                                             test_positive_tiles=r["splits"]["test"]["positive_tiles"], test_boxes=r["splits"]["test"]["boxes"],
-                                             neg_scale=r["splits"]["test"]["neg_scale"]))
+            counts = dict(val_tiles=r["splits"]["val"]["tiles"], test_tiles=r["splits"]["test"]["tiles"],
+                          test_positive_tiles=r["splits"]["test"]["positive_tiles"], test_boxes=r["splits"]["test"]["boxes"],
+                          neg_scale=r["splits"]["test"]["neg_scale"])
+            seen = out["splits"].setdefault(s, dict(counts))
+            if {k: seen[k] for k in counts} != counts:  # every start of a split must have been scored on the same tiles
+                raise SystemExit(f"{paths[SPLITS.index(s)].name}: split counts {counts} differ from the other reports of {s} "
+                                 f"{ {k: seen[k] for k in counts} }; the reports were not scored on the same split")
         out["starts"][key] = dict(name=name, model=reps[0]["model"], per_split=per_split,
                                   over_splits={c: mean_range([per_split[s][c] for s in SPLITS]) for c, _ in COLS})
-    for s in SPLITS:  # training counts live only in the converted split's manifest (the reports hold validation and test)
-        mp = (data_root or ROOT / "data") / f"coco_kakuma_{s}" / "manifest.json"
+    for s in SPLITS:  # training counts come from the split's manifest: the copy kept with the reports, else the converted split
+        candidates = [reports_dir / f"manifest_{s}.json", (data_root or ROOT / "data") / f"coco_kakuma_{s}" / "manifest.json"]
+        mp = next((c for c in candidates if c.exists()), candidates[0])
         if s in out["splits"] and mp.exists():
             m = json.loads(mp.read_text(encoding="utf-8"))["splits"]["train"]
             out["splits"][s].update(train_tiles=m["positives"] + m["negatives"], train_positive_tiles=m["positives"], train_boxes=m["boxes"])
@@ -88,7 +94,8 @@ def main() -> None:
     ap.add_argument("--reports", type=Path, default=ROOT / "reports" / "kakuma")
     ap.add_argument("--out", type=Path, default=ROOT / "reports" / "kakuma" / "kakuma_summary.json")
     ap.add_argument("--md", type=Path, default=ROOT / "reports" / "kakuma" / "kakuma_summary.md")
-    ap.add_argument("--data-root", type=Path, default=ROOT / "data", help="holds coco_kakuma_<split>/manifest.json for the training counts")
+    ap.add_argument("--data-root", type=Path, default=ROOT / "data",
+                    help="holds coco_kakuma_<split>/manifest.json for the training counts when reports/kakuma/manifest_<split>.json is absent")
     a = ap.parse_args()
     if not a.reports.is_dir() or not any(a.reports.glob("eval_*_s0.json")):
         ap.error(f"no Kakuma reports (eval_<start>_<split>.json) in {a.reports}; run scripts/run_kakuma_transfer.sh first")

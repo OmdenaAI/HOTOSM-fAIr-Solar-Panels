@@ -1,4 +1,5 @@
-"""Train RF-DETR-S on the Freetown COCO layout with the client's recipe, adapted to a 6 GB GPU.
+"""Train RF-DETR-S or RF-DETR-N on a COCO layout with the client's recipe, adapted to a 6 GB GPU; --init fine-tunes a
+checkpoint instead of starting from the COCO base weights.
 
     python scripts/train_rfdetr.py --data-dir data/coco_freetown --run rfdetr_s_512_s0_local
     python scripts/train_rfdetr.py --data-dir data/coco_freetown_zoomaug --run rfdetr_s_512_zoomaug --epochs 20
@@ -70,18 +71,18 @@ def main() -> None:
                          "replaces the offline degraded copies")
     ap.add_argument("--online-degrade-scales", default="0.0625,0.125,0.25",
                     help="Downscale factors of the resized (512 px) tile, drawn with equal probability: 0.25 = z20, "
-                         "0.125 = z19, 0.0625 = z18 for a 256 px source. the first online-degradation pair used 0.125,0.25,0.5 by mistake (z20..z19 only)")
+                         "0.125 = z19, 0.0625 = z18 for a 256 px source (factors of 0.5 and above never reach z18)")
     ap.add_argument("--ema-early-stop", action="store_true", help="early stopping watches the EMA model's val mAP (noisier raw model otherwise)")
     ap.add_argument("--scheduler", choices=["step", "cosine"], default=None, help="lr schedule (client: step)")
     a = ap.parse_args()
 
-    if not (a.data_dir / "train" / "_annotations.coco.json").exists():
-        raise SystemExit(f"{a.data_dir} is not a COCO layout; run scripts/convert_yolo_to_coco.py first")
+    if not (a.data_dir / "manifest.json").exists() or not (a.data_dir / "train" / "_annotations.coco.json").exists():
+        raise SystemExit(f"{a.data_dir} is not a COCO layout with a manifest.json; run scripts/convert_yolo_to_coco.py first")
     if not BASE_CONFIG.exists():
         raise SystemExit(f"{BASE_CONFIG} missing: the client's training config (the recipe every run starts from); it is "
                          "committed with the training tasks")
     pretrained = PRETRAINED[a.model]
-    if not pretrained.exists():
+    if a.init is None and not pretrained.exists():  # a fine-tune starts from --init and never reads the base weights
         raise SystemExit(f"{pretrained} missing: rfdetr downloads it on first use into ~/.roboflow/models; copy it here "
                          "so every run starts from the same file")
 
@@ -110,9 +111,9 @@ def main() -> None:
     if a.online_degrade:
         import cv2
         # The Downscale factor applies to the tile AFTER the resize to the training scale (~512 px), not to the 256 px
-        # source: 1/8 of 512 is 64 px, which is only z19 of a 256 px tile. The first online-degradation runs used 0.125-0.5 and never saw
-        # z18. Factors of a 512 px tile: 0.25 = z20, 0.125 = z19, 0.0625 = z18, one zoom drawn at a time
-        # with equal probability, Lanczos down and cubic back as in the offline copies and in the evaluation protocol.
+        # source: 1/8 of 512 is 64 px, which is only z19 of a 256 px tile. Factors of a 512 px tile: 0.25 = z20,
+        # 0.125 = z19, 0.0625 = z18, one zoom drawn at a time with equal probability, Lanczos down and cubic back as in
+        # the offline degraded copies and in the evaluation protocol.
         scales = [float(x) for x in a.online_degrade_scales.split(",")]
         one = [dict(Downscale=dict(scale_range=[s, s], interpolation_pair=dict(downscale=cv2.INTER_LANCZOS4, upscale=cv2.INTER_CUBIC), p=1.0))
                for s in scales]

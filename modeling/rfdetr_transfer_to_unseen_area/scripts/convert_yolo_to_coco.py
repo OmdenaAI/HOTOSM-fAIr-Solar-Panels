@@ -41,7 +41,7 @@ def convert_split(src: Path, dst: Path, split: str, copy: bool) -> dict:
             anns.append(dict(id=len(anns), image_id=i, category_id=0, bbox=[round(v, 3) for v in b],
                              area=round(b[2] * b[3], 3), iscrowd=0, segmentation=[]))
     coco = dict(
-        info=dict(description=f"Freetown solar {split} split, converted from YOLO staging"),
+        info=dict(description=f"solar panel tiles, {split} split, converted from the staged YOLO dataset"),
         licenses=[], categories=[dict(id=0, name="solar_panel", supercategory="none")],
         images=images, annotations=anns,
     )
@@ -67,10 +67,11 @@ def main() -> None:
     manifest = json.loads((a.src / "manifest.json").read_text(encoding="utf-8"))
     for s, info in summary.items():
         m = manifest["splits"][s]
-        if info["boxes"] != m["boxes"] or info["images"] != m["positives"] + m["negatives"]:
+        if info["boxes"] != m["boxes"] or info["images"] != m["positives"] + m["negatives"] or info["positive_tiles"] != m["positives"]:
             shutil.rmtree(a.dst, ignore_errors=True)
-            raise SystemExit(f"split {s}: converted {info['images']} images / {info['boxes']} boxes but manifest.json says "
-                             f"{m['positives'] + m['negatives']} / {m['boxes']}; the source is inconsistent, nothing was kept")
+            raise SystemExit(f"split {s}: converted {info['images']} images ({info['positive_tiles']} with boxes) / {info['boxes']} boxes "
+                             f"but manifest.json says {m['positives'] + m['negatives']} ({m['positives']}) / {m['boxes']}; "
+                             "the source is inconsistent, nothing was kept")
     shutil.copy2(a.src / "manifest.json", a.dst / "manifest.json")
     print(json.dumps(summary, indent=2))
 
