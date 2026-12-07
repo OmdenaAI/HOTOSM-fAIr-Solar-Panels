@@ -9,12 +9,7 @@ reports/preds_*.json
 weights/*.pth
 weights/*.pt
 *.onnx
-deim/DEIM/
-deim/weights/
-deim/runs/*/*.pth
-deim/smoke/
 __pycache__/
 *.pyc
-.venv/
 .pytest_cache/
 .ruff_cache/

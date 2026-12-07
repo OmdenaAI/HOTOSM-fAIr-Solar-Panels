@@ -27,7 +27,7 @@
     "torch": "2.11.0+cu126",
     "measured": "2026-11-23 00:00"
   },
-  "RF-DETR-N 384 (online, corrected)": {
+  "RF-DETR-N 384 (CPU candidate)": {
     "model": "rfdetr",
     "weights": "runs/rfdetr_n_384_online40_fix/checkpoint_best_total.pth",
     "shape": 384,

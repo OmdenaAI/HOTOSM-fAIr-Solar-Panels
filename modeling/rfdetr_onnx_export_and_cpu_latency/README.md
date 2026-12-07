@@ -54,24 +54,24 @@ Native zoom is inside the noise floor of the recipe family (0.01 AP50, 0.05 F1) 
 | | 19 | 571 | 570 | 0.0003 | 0.019 | 0.870 / 0.870 | 0.753 / 0.754 | 5 / 5 |
 | | 18 | 449 | 449 | 0.0005 | 0.018 | 0.790 / 0.790 | 0.665 / 0.665 | 5 / 5 |
 
-Every box matches but one (S at zoom 19, 570 of 571, a box whose score crosses the threshold by less than the 0.02 score difference), and AP50, F1 and the false-positive counts agree to three decimals at every zoom: the exported files behave as the PyTorch checkpoints. `scripts/predict_onnx.py` was checked the same way on test tiles: box coordinates within 0.02 px and scores within 0.002 of the saved PyTorch predictions.
+Every box matches but one (S at zoom 19, 570 of 571, a box whose score crosses the threshold by less than the 0.02 score difference), and AP50 and F1 agree within 0.001 and the false-positive counts exactly at every zoom: the exported files behave as the PyTorch checkpoints. `scripts/predict_onnx.py` uses the same rfdetr pre- and post-processing helpers as `evaluate_onnx.py`, so it inherits this parity.
 
 ## CPU latency, ms per 256 px tile, batch 1
-Measured on an otherwise idle 12-core laptop CPU (Intel, 12th generation; load 9 % before and after), 8 threads in both runtimes (`--threads 8` in `evaluate_onnx.py` and `cpu_latency.py`), the first 100 test tiles after 5 warm-up tiles, every row the same afternoon. The PyTorch path is rfdetr's plain `predict()`, which the library itself flags as not optimised for inference. Medians, p90 in brackets.
+Measured on an otherwise idle 12-core laptop CPU (Intel, 12th generation; load 9 % before and after), 8 threads in both runtimes (`--threads 8` in `evaluate_onnx.py` and `cpu_latency.py`), 100 test tiles after 5 warm-up tiles (`evaluate_onnx.py` times tiles 1 to 100 after warming up on the first five, `cpu_latency.py` times tiles 6 to 105), the three RF-DETR rows in one session on 2026-12-04. The PyTorch path is rfdetr's plain `predict()`, which the library itself flags as not optimised for inference. Medians, p90 in brackets.
 
 | Model | ONNX Runtime, `session.run` | ONNX Runtime, whole tile (read, resize, run, decode) | PyTorch eager `predict()` |
 |---|---|---|---|
 | **RF-DETR-N 384 (CPU candidate)** | **170 (p90 195)** | **193 (p90 219)** | 229 (p90 244) |
 | RF-DETR-S 512, hard-negative fine-tune | 284 (p90 302) | 295 (p90 313) | 398 (p90 463) |
 | RF-DETR-S 512, client checkpoint | same network as above | same network as above | 389 (p90 410) |
-| DEIM-D-FINE-S 512 (challenger, PyTorch only, measured in its own task) | - | - | 207 (p90 222) |
+| DEIM-D-FINE-S 512 (challenger, PyTorch only, measured in its own task on 2026-11-23) | - | - | 207 (p90 222) |
 
-RF-DETR-N is 1.7x faster than RF-DETR-S in ONNX Runtime (0.17 against 0.28 s of model time per tile, 0.19 against 0.29 s for the whole tile path), and ONNX Runtime is 1.35 to 1.4x faster than the eager PyTorch path for both models. An earlier pass under about 65 % background load gave the same medians within 15 ms, so the numbers are stable on this machine. On the GPU during protocol scoring (batch 16, unoptimised PyTorch) the N candidate took 9.6 ms per tile against 18 to 20 for the client RF-DETR-S. Numbers from `reports/onnx/eval_onnx_*.json` (`latency` and `threads`) and `reports/cpu_latency.json`.
+RF-DETR-N is 1.7x faster than RF-DETR-S on `session.run` (170 against 284 ms) and 1.5x on the whole tile path (193 against 295 ms). Against the eager PyTorch `predict()` call, which also reads the tile, the like-for-like comparison is the whole-tile column: ONNX Runtime is 1.2x faster for N (193 against 229 ms) and 1.35x for S (295 against 398 ms); on model time alone the ratios are 1.35x and 1.4x. The parity and latency blocks of `reports/onnx/eval_onnx_*.json` come from separate passes (a full parity pass, then `--latency-only` on the idle machine); the `ms_per_tile_run` values inside the per-zoom test blocks are from the parity pass under background load and are not the latency numbers. The DEIM row was measured in its own task in an earlier session, in which the shared client-checkpoint reference timed 306 ms against 389 ms here, so read it as 'about the same order as RF-DETR-N', not to the millisecond. On the GPU during protocol scoring (batch 16, unoptimised PyTorch) the N candidate took 9.6 ms per tile against 18 to 20 for the client RF-DETR-S. Numbers from `reports/onnx/eval_onnx_*.json` (`latency` and `threads`) and `reports/cpu_latency.json`.
 
 ## Findings
-* **The export is exact.** Every box survives the ONNX export for both models, with score differences under 0.05 and identical AP50, F1 and false-positive counts at every zoom.
-* **The CPU saving is real.** At batch 1 on an idle laptop CPU the N candidate runs a 256 px tile in about 0.19 s end to end with ONNX Runtime against 0.29 s for RF-DETR-S, and ONNX Runtime is about 1.4x faster than the eager PyTorch path for both.
-* **Caveats.** One machine, 8 threads, batch 1, fp32: no quantisation, batching or other hardware was tried, so the ratios travel better than the absolute numbers. The DEIM row comes from the challenger task's own measurement on the same machine.
+* **The export is exact.** Every box survives the ONNX export for both models, with score differences under 0.05, AP50 and F1 within 0.001 and identical false-positive counts at every zoom.
+* **The CPU saving is real.** At batch 1 on an idle laptop CPU the N candidate runs a 256 px tile in about 0.19 s end to end with ONNX Runtime against 0.29 s for RF-DETR-S, and ONNX Runtime is 1.2x (N) to 1.35x (S) faster than the eager PyTorch path on the whole tile.
+* **Caveats.** One machine, 8 threads, batch 1, fp32: no quantisation, batching or other hardware was tried, so the ratios travel better than the absolute numbers. The DEIM row comes from the challenger task's own measurement on the same machine in an earlier session (see the note under the table).
 
 ## Run
 ```bash
@@ -84,6 +84,6 @@ Inference on a folder of tiles with the exported model:
 ```bash
 python scripts/predict_onnx.py --onnx reports/onnx/rfdetr_n_384_online40_fix/rfdetr-nano.onnx --tiles path/to/tiles --out predictions.json --csv boxes.csv
 ```
-Boxes are pixel coordinates of each tile (x1, y1, x2, y2, score), origin top left, every tile listed and empty tiles with an empty list; `--conf` overrides the 0.5 default (the validation choice of the N candidate, which holds at every zoom the protocol tests), `--conf 0.001` keeps every box for your own thresholding. The model's input size is read from the ONNX file, so the same command serves the S export. Every script answers `--help` and stops with a message when the model, the data or the predictions it needs are missing. The latency scripts need an otherwise idle machine for comparable numbers.
+Boxes are pixel coordinates of each tile (x1, y1, x2, y2, score), origin top left, every tile listed and empty tiles with an empty list; `--conf` overrides the 0.5 default (the validation choice of the N candidate, applied unchanged at every zoom as protocol rule 1 requires), `--conf 0.001` keeps every box for your own thresholding. The model's input size is read from the ONNX file, so the same command serves the S export. Every script answers `--help` and stops with a message when the model, the data or the predictions it needs are missing. The latency scripts need an otherwise idle machine for comparable numbers.
 
 Not included: the datasets (rebuilt by the conversion script), the two ONNX files (114 and 121 MB), the checkpoints they were exported from (121 and 127 MB, in the training tasks), the client checkpoint `weights/rfdetr_s_512_s0_client.pth` that the latency run times (127 MB) and the saved PyTorch predictions `reports/preds_*.json` the parity check reads (the training tasks' `evaluate_rfdetr.py --save-preds`). They are not committed because of their size; available on request, or rebuilt with the commands above.

@@ -1,5 +1,7 @@
 # Evaluation protocol: YOLO11s detection first
 
+(Shared by every modeling task. The YOLO and DEIM files it names, `configs/yolo11s_baseline.yaml`, `evaluate_yolo.py` and `evaluate_deim.py`, live in their own task folders; this folder holds the RF-DETR scorer and the ONNX checks.)
+
 Built from HOT's guidance (Kshitij Sharma, 7 Oct biweekly meeting), the team's Solar plan (5 Oct, acceptance criteria) and what the HOT dataset allows. Where the guidance is unclear, this file says so.
 
 ## 1. What Kshitij said, and what we do about it

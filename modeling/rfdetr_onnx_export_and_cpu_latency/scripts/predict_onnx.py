@@ -58,7 +58,7 @@ def main() -> None:
     for p in files:
         img = Image.open(p).convert("RGB")
         out = sess.run(None, {input_name: preprocess_to_nchw(img, h, w, c)})
-        d = decode_detections(out[boxes_i][0], out[logits_i][0], (img.height, img.width), threshold=a.conf,
+        d = decode_detections(out[boxes_i][0], out[logits_i][0], (img.width, img.height), threshold=a.conf,  # rfdetr takes (width, height)
                               num_select=a.num_select, background_class_id=None)
         keep = d.class_id == 0
         boxes[p.stem] = [[*map(lambda v: round(float(v), 2), b), round(float(s), 4)]

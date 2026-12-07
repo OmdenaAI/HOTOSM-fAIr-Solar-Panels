@@ -73,11 +73,18 @@ def degrade(img, shift: int):
 
 
 def load_model(weights: Path, device: str, model: str = "small"):
+    import torch
     from rfdetr import RFDETRNano, RFDETRSmall
 
-    # num_classes is left unset so the head size is taken from the checkpoint (1 class + background slot)
+    # The checkpoint names its class; a Nano file loaded as Small would still load (strict=False) with an untrained
+    # decoder layer and the wrong input size, so the two must agree.
     cls = {"small": RFDETRSmall, "nano": RFDETRNano}[model]
-    return cls(pretrain_weights=str(weights), device=device)
+    saved = torch.load(str(weights), map_location="cpu", weights_only=False).get("model_name")
+    if saved and saved != cls.__name__:
+        raise SystemExit(f"{weights} is a {saved} checkpoint; pass --model {'nano' if saved == 'RFDETRNano' else 'small'}")
+    # num_classes is left unset so the head size is taken from the checkpoint (1 class + background slot); the path is
+    # resolved because rfdetr sends a bare file name to its own cache folder
+    return cls(pretrain_weights=str(weights.resolve()), device=device)
 
 
 def predict(model, images_dir: Path, ids: list[str], shift: int, shape: int, batch: int, floor: float,
