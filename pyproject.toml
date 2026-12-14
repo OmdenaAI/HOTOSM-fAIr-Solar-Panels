@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fair-solar"
+version = "0.1.0"
+description = "Rooftop solar panel detection (RF-DETR Nano, 384 px) for HOT fAIr: chip preprocessing, ONNX decoding, georeferencing, fine-tuning, evaluation and ONNX export."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+# Serving core only. Nothing here may pull in torch.
+dependencies = [
+    "numpy>=2.0",
+    "rasterio>=1.4",
+]
+
+[project.optional-dependencies]
+# rfdetr pins its own torch range; the versions below are the ones the published weights were trained and
+# exported with. rfdetr[train] needs the pre-release torch-hungarian, which pip and uv only accept when a direct
+# requirement names it.
+train = [
+    "rfdetr[train,onnx]==1.12.1",
+    "torch-hungarian==0.1.0rc0",
+    "torch==2.14.1",
+    "torchvision==0.29.1",
+    "pytorch-lightning==2.6.6",
+    "torchmetrics==1.8.2",
+    "transformers==5.8.0",
+    "supervision==0.32.0",
+    "onnx==1.23.2",
+    "shapely>=2.0",
+    "Pillow>=10.0",
+]
+test = [
+    "onnxruntime>=1.18",
+    "mercantile>=1.2",
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[project.urls]
+Repository = "https://github.com/OmdenaAI/HOTOSM-fAIr-Solar-Panels"
+Weights = "https://huggingface.co/HeidiAhmed/rfdetr-n-solar-panels"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fair_solar"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
