@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "fair-solar"
-version = "0.1.0"
+version = "0.1.1"
 description = "Rooftop solar panel detection (RF-DETR Nano, 384 px) for HOT fAIr: chip preprocessing, ONNX decoding, georeferencing, fine-tuning, evaluation and ONNX export."
 readme = "README.md"
 license = "Apache-2.0"

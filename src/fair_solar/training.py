@@ -6,9 +6,11 @@ steps only; the serving image never loads this module.
 
 from __future__ import annotations
 
+import csv
 import io
 import json
 import logging
+import math
 import os
 from enum import Enum
 from pathlib import Path
@@ -185,6 +187,7 @@ def train_kwargs(params: TrainParams, seed: int, device: str, dataset_dir: Path,
         "wandb": False,
         "mlflow": False,
         "run_test": False,
+        "compute_val_loss": True,
         "progress_bar": None,
     }
     if device == "cpu":
@@ -202,6 +205,25 @@ def train_rfdetr(
         if (output_dir / name).exists():
             return output_dir / name
     raise FileNotFoundError(f"rfdetr wrote none of {CHECKPOINT_PREFERENCE} to {output_dir}")
+
+
+def loss_history(metrics_csv: Path) -> tuple[list[float], list[float]]:
+    """Read per-epoch train and validation losses from RF-DETR's CSV log."""
+    train: dict[int, float] = {}
+    val: dict[int, float] = {}
+    with metrics_csv.open(newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            epoch = int(row["epoch"])
+            for key, target in (("train/loss", train), ("val/loss", val)):
+                if value := row.get(key):
+                    loss = float(value)
+                    if not math.isfinite(loss):
+                        raise ValueError(f"Non-finite {key} at epoch {epoch} in {metrics_csv}")
+                    target[epoch] = loss
+    if not train or train.keys() != val.keys():
+        raise ValueError(f"Incomplete train/validation loss history in {metrics_csv}")
+    epochs = sorted(train)
+    return [train[epoch] for epoch in epochs], [val[epoch] for epoch in epochs]
 
 
 def _json_safe(value: Any) -> Any:

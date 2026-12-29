@@ -5,7 +5,7 @@ imports torch. Fine-tuning, checkpoint handling and the ONNX export live in fair
 `train` extra (rfdetr, torch).
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 from fair_solar.inference import postprocess, predict_directory, preprocess
 from fair_solar.params import (

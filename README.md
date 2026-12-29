@@ -89,6 +89,8 @@ them; a box is kept when both sides are at least 3 px (the Freetown conversion r
 Roboflow COCO layout `rfdetr` expects; unlabelled chips stay in both splits, where they count against precision. The
 best checkpoint by validation AP (EMA or regular weights) is returned by `checkpoint_bytes` with run-specific paths
 removed from its `args`, loadable with `torch.load(..., weights_only=True)`.
+RF-DETR also records train and validation loss for each epoch in `metrics.csv`; `loss_history` reads these values
+for the model's training chart in fAIr.
 
 Declared hyperparameters (`params.TRAINING_DEFAULTS`, `params.INFERENCE_DEFAULTS`): epochs 10, batch size 4,
 learning rate 2e-5 (encoder 1.5x), validation ratio 0.2, split block 4 tiles, no early stopping, `samples_per_epoch`

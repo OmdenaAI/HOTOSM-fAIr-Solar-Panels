@@ -39,6 +39,7 @@ def test_train_kwargs_cpu_safe() -> None:
     kwargs = training.train_kwargs(params, 0, "cpu", Path("d"), Path("o"))
     assert kwargs["multi_scale"] == "off" and kwargs["amp_dtype"] is None and kwargs["num_workers"] == 0
     assert kwargs["lr_encoder"] == pytest.approx(params.learning_rate * params.encoder_lr_factor)
+    assert kwargs["compute_val_loss"] is True
     assert training.train_kwargs(parse_train_params({}), 0, "cuda", Path("d"), Path("o"))["multi_scale"] == "per-batch"
 
 
@@ -55,6 +56,9 @@ def test_fine_tune_and_export(toy_chips: Path, toy_labels: Path, random_checkpoi
 
     start = training.write_checkpoint(random_checkpoint, tmp_path)
     best = training.train_rfdetr(start, dataset, tmp_path / "run", parse_train_params(CPU_OVERRIDES), 0, "cpu")
+    train_losses, val_losses = training.loss_history(tmp_path / "run" / "metrics.csv")
+    assert len(train_losses) == len(val_losses) == 1
+    assert train_losses[0] > 0 and val_losses[0] > 0
     trained_bytes = training.checkpoint_bytes(best)
     trained = torch.load(io.BytesIO(trained_bytes), map_location="cpu", weights_only=True)
     base = torch.load(io.BytesIO(random_checkpoint), map_location="cpu", weights_only=True)
